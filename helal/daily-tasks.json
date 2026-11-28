@@ -702,7 +702,7 @@
       "frozen_at": "2026-10-31T22:04:31.848Z"
     },
     "2026-11": {
-      "updated_at": "2026-11-28T20:57:30.155Z",
+      "updated_at": "2026-11-28T20:57:38.641Z",
       "people": {
         "Amr": {
           "open": 0,
@@ -715,13 +715,13 @@
           "live": 0
         },
         "Seif": {
-          "open": 12,
+          "open": 9,
           "todo": 3,
           "progress": 1,
-          "review": 8,
-          "overdue": 8,
-          "done": 51,
-          "hours": 19.14280361111111,
+          "review": 5,
+          "overdue": 5,
+          "done": 54,
+          "hours": 18.209188895663956,
           "live": 2.25
         },
         "Moamen": {
@@ -768,7 +768,7 @@
       "time": {
         "avgTodo": 25024,
         "avgProgress": 1992,
-        "open": 16
+        "open": 13
       },
       "hr": {
         "people": {
@@ -10367,15 +10367,15 @@
           "title": "single visual | 27th Nov",
           "notes": "",
           "due": "2026-11-25",
-          "status": "Review",
+          "status": "Done",
           "drive": "https://drive.google.com/drive/folders/1PsdXPs-86bsiY6Qr7CSjy9n-tac1SJfj",
           "drive_missing": false,
           "assigned_at": "2026-10-28",
           "month": "2026-10",
           "created_by": "Mariam",
           "created_at": "2026-10-28T20:11:54.130Z",
-          "updated_at": "2026-11-12T15:39:58.518Z",
-          "updated_by": "Seif",
+          "updated_at": "2026-11-28T20:57:38.368Z",
+          "updated_by": "Nouran",
           "revisions": 0,
           "first_progress_at": "2026-11-12T15:39:43.683Z",
           "progress_started_at": "",
@@ -10393,7 +10393,11 @@
           "progress_hours": 0.004120833333333333,
           "review_at": "2026-11-12T15:39:58.518Z",
           "first_review_at": "2026-11-12T15:39:58.518Z",
-          "delivered_on": "2026-11-12"
+          "delivered_on": "2026-11-12",
+          "done_at": "2026-11-28T20:57:38.366Z",
+          "done_on": "2026-11-28",
+          "done_month": "2026-11",
+          "done_by": "Nouran"
         }
       ]
     },
@@ -10449,15 +10453,15 @@
           "title": "carousel (5 slides) | 28th Nov",
           "notes": "",
           "due": "2026-11-26",
-          "status": "Review",
+          "status": "Done",
           "drive": "https://drive.google.com/drive/folders/1PsdXPs-86bsiY6Qr7CSjy9n-tac1SJfj",
           "drive_missing": false,
           "assigned_at": "2026-10-28",
           "month": "2026-10",
           "created_by": "Mariam",
           "created_at": "2026-10-28T20:12:17.907Z",
-          "updated_at": "2026-11-12T15:39:57.136Z",
-          "updated_by": "Seif",
+          "updated_at": "2026-11-28T20:57:36.361Z",
+          "updated_by": "Nouran",
           "revisions": 0,
           "first_progress_at": "2026-11-12T15:39:45.316Z",
           "progress_started_at": "",
@@ -10475,7 +10479,11 @@
           "progress_hours": 0.0032830555555555556,
           "review_at": "2026-11-12T15:39:57.135Z",
           "first_review_at": "2026-11-12T15:39:57.135Z",
-          "delivered_on": "2026-11-12"
+          "delivered_on": "2026-11-12",
+          "done_at": "2026-11-28T20:57:36.360Z",
+          "done_on": "2026-11-28",
+          "done_month": "2026-11",
+          "done_by": "Nouran"
         }
       ]
     },
@@ -10491,15 +10499,15 @@
           "title": "Carousel 5 Slides 29Nov",
           "notes": "",
           "due": "2026-11-27",
-          "status": "Review",
+          "status": "Done",
           "drive": "https://drive.google.com/drive/folders/1PsdXPs-86bsiY6Qr7CSjy9n-tac1SJfj",
           "drive_missing": false,
           "assigned_at": "2026-11-23",
           "month": "2026-11",
           "created_by": "Nouran",
           "created_at": "2026-11-23T15:47:23.391Z",
-          "updated_at": "2026-11-28T11:49:35.446Z",
-          "updated_by": "Seif",
+          "updated_at": "2026-11-28T20:57:33.200Z",
+          "updated_by": "Nouran",
           "revisions": 0,
           "first_progress_at": "",
           "progress_started_at": "",
@@ -10509,7 +10517,11 @@
           "time_log": [],
           "review_at": "2026-11-28T11:49:35.446Z",
           "first_review_at": "2026-11-28T11:49:35.446Z",
-          "delivered_on": "2026-11-28"
+          "delivered_on": "2026-11-28",
+          "done_at": "2026-11-28T20:57:33.198Z",
+          "done_on": "2026-11-28",
+          "done_month": "2026-11",
+          "done_by": "Nouran"
         },
         {
           "id": "t-20261127-seif-mwtfwqyo",
