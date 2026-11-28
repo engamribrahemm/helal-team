@@ -702,7 +702,7 @@
       "frozen_at": "2026-10-31T22:04:31.848Z"
     },
     "2026-11": {
-      "updated_at": "2026-11-28T20:57:06.465Z",
+      "updated_at": "2026-11-28T20:57:13.716Z",
       "people": {
         "Amr": {
           "open": 0,
@@ -715,12 +715,12 @@
           "live": 0
         },
         "Seif": {
-          "open": 14,
+          "open": 13,
           "todo": 3,
           "progress": 1,
-          "review": 10,
-          "overdue": 10,
-          "done": 49,
+          "review": 9,
+          "overdue": 9,
+          "done": 50,
           "hours": 19.626316673976607,
           "live": 2.25
         },
@@ -768,7 +768,7 @@
       "time": {
         "avgTodo": 25024,
         "avgProgress": 2031,
-        "open": 18
+        "open": 17
       },
       "hr": {
         "people": {
@@ -10140,15 +10140,15 @@
           "title": "Talent Acquisition and ٤-Competency Based interviews",
           "notes": "",
           "due": "2026-11-23",
-          "status": "Review",
+          "status": "Done",
           "drive": "https://drive.google.com/drive/folders/1SCQhGFHYIs55JC9WQWU8u3P7KhIeu3Ov",
           "drive_missing": false,
           "assigned_at": "2026-11-23",
           "month": "2026-11",
           "created_by": "Nouran",
           "created_at": "2026-11-23T15:11:52.959Z",
-          "updated_at": "2026-11-24T22:20:10.123Z",
-          "updated_by": "Seif",
+          "updated_at": "2026-11-28T20:57:09.514Z",
+          "updated_by": "Nouran",
           "revisions": 0,
           "first_progress_at": "",
           "progress_started_at": "",
@@ -10158,7 +10158,11 @@
           "time_log": [],
           "review_at": "2026-11-24T22:20:10.123Z",
           "first_review_at": "2026-11-24T22:20:10.123Z",
-          "delivered_on": "2026-11-25"
+          "delivered_on": "2026-11-25",
+          "done_at": "2026-11-28T20:57:09.511Z",
+          "done_on": "2026-11-28",
+          "done_month": "2026-11",
+          "done_by": "Nouran"
         }
       ]
     },
