@@ -702,7 +702,7 @@
       "frozen_at": "2026-10-31T22:04:31.848Z"
     },
     "2026-11": {
-      "updated_at": "2026-11-28T19:28:08.910Z",
+      "updated_at": "2026-11-28T20:54:38.938Z",
       "people": {
         "Amr": {
           "open": 0,
@@ -715,14 +715,14 @@
           "live": 0
         },
         "Seif": {
-          "open": 17,
-          "todo": 0,
+          "open": 18,
+          "todo": 1,
           "progress": 1,
           "review": 16,
           "overdue": 16,
           "done": 43,
-          "hours": 23.21444682291667,
-          "live": 0.7666666666666667
+          "hours": 23.25923848958334,
+          "live": 2.2
         },
         "Moamen": {
           "open": 0,
@@ -751,8 +751,8 @@
           "review": 0,
           "overdue": 1,
           "done": 6,
-          "hours": 100.46421870370371,
-          "live": 144
+          "hours": 100.9419964814815,
+          "live": 145.43333333333334
         },
         "Nouran": {
           "open": 0,
@@ -766,9 +766,9 @@
         }
       },
       "time": {
-        "avgTodo": 49957,
-        "avgProgress": 2309,
-        "open": 21
+        "avgTodo": 50044,
+        "avgProgress": 2313,
+        "open": 22
       },
       "hr": {
         "people": {
@@ -10550,6 +10550,33 @@
           "progress_started_at": "2026-11-28T18:42:03.159Z",
           "time_log": [],
           "start_on": "2026-11-28"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "source": "Helal board",
+      "tasks": [
+        {
+          "id": "t-20261129-seif-mx0w284p",
+          "who": "Seif",
+          "space": "Social",
+          "project": "OSAMA HELAL",
+          "title": "Carousel 4Slides 1Dec",
+          "notes": "",
+          "due": "2026-11-29",
+          "status": "To do",
+          "drive": "https://drive.google.com/drive/folders/1PsdXPs-86bsiY6Qr7CSjy9n-tac1SJfj",
+          "drive_missing": false,
+          "assigned_at": "2026-11-28",
+          "month": "2026-11",
+          "created_by": "Nouran",
+          "created_at": "2026-11-28T20:54:38.763Z",
+          "updated_at": "2026-11-28T20:54:38.763Z",
+          "updated_by": "Nouran",
+          "revisions": 0,
+          "first_progress_at": "",
+          "progress_started_at": ""
         }
       ]
     }
