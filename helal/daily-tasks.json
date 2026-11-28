@@ -702,7 +702,7 @@
       "frozen_at": "2026-10-31T22:04:31.848Z"
     },
     "2026-11": {
-      "updated_at": "2026-11-28T20:56:51.406Z",
+      "updated_at": "2026-11-28T20:56:58.872Z",
       "people": {
         "Amr": {
           "open": 0,
@@ -715,13 +715,13 @@
           "live": 0
         },
         "Seif": {
-          "open": 16,
+          "open": 15,
           "todo": 3,
           "progress": 1,
-          "review": 12,
-          "overdue": 12,
-          "done": 47,
-          "hours": 20.698955054012348,
+          "review": 11,
+          "overdue": 11,
+          "done": 48,
+          "hours": 20.140365975975975,
           "live": 2.2333333333333334
         },
         "Moamen": {
@@ -767,8 +767,8 @@
       },
       "time": {
         "avgTodo": 25024,
-        "avgProgress": 2117,
-        "open": 20
+        "avgProgress": 2073,
+        "open": 19
       },
       "hr": {
         "people": {
@@ -10060,15 +10060,15 @@
           "title": "carousel (4 slides) | 25th Nov",
           "notes": "",
           "due": "2026-11-23",
-          "status": "Review",
+          "status": "Done",
           "drive": "https://drive.google.com/drive/folders/1PsdXPs-86bsiY6Qr7CSjy9n-tac1SJfj",
           "drive_missing": false,
           "assigned_at": "2026-10-28",
           "month": "2026-10",
           "created_by": "Mariam",
           "created_at": "2026-10-28T20:10:55.582Z",
-          "updated_at": "2026-11-12T15:41:24.329Z",
-          "updated_by": "Seif",
+          "updated_at": "2026-11-28T20:56:57.806Z",
+          "updated_by": "Nouran",
           "revisions": 0,
           "first_progress_at": "2026-11-12T15:39:32.156Z",
           "progress_started_at": "",
@@ -10086,7 +10086,11 @@
           "progress_hours": 0.03115916666666667,
           "review_at": "2026-11-12T15:41:24.329Z",
           "first_review_at": "2026-11-12T15:41:24.329Z",
-          "delivered_on": "2026-11-12"
+          "delivered_on": "2026-11-12",
+          "done_at": "2026-11-28T20:56:57.803Z",
+          "done_on": "2026-11-28",
+          "done_month": "2026-11",
+          "done_by": "Nouran"
         },
         {
           "id": "t-20261123-seif-mwnq5ldd",
