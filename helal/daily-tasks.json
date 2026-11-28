@@ -702,7 +702,7 @@
       "frozen_at": "2026-10-31T22:04:31.848Z"
     },
     "2026-11": {
-      "updated_at": "2026-11-28T21:14:41.821Z",
+      "updated_at": "2026-11-28T21:15:16.161Z",
       "people": {
         "Amr": {
           "open": 0,
@@ -715,14 +715,14 @@
           "live": 0
         },
         "Seif": {
-          "open": 7,
-          "todo": 5,
+          "open": 8,
+          "todo": 6,
           "progress": 1,
           "review": 1,
           "overdue": 1,
           "done": 58,
-          "hours": 16.624951956790124,
-          "live": 2.533333333333333
+          "hours": 16.625322327160493,
+          "live": 2.55
         },
         "Moamen": {
           "open": 0,
@@ -751,8 +751,8 @@
           "review": 0,
           "overdue": 1,
           "done": 6,
-          "hours": 101.0531075925926,
-          "live": 145.76666666666668
+          "hours": 101.05866314814814,
+          "live": 145.78333333333333
         },
         "Nouran": {
           "open": 0,
@@ -766,9 +766,9 @@
         }
       },
       "time": {
-        "avgTodo": 25041,
+        "avgTodo": 21465,
         "avgProgress": 1881,
-        "open": 11
+        "open": 12
       },
       "hr": {
         "people": {
@@ -10729,6 +10729,33 @@
           "created_by": "Nouran",
           "created_at": "2026-11-28T21:14:41.685Z",
           "updated_at": "2026-11-28T21:14:41.685Z",
+          "updated_by": "Nouran",
+          "revisions": 0,
+          "first_progress_at": "",
+          "progress_started_at": ""
+        }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "source": "Helal board",
+      "tasks": [
+        {
+          "id": "t-20261203-seif-mx0wsqsv",
+          "who": "Seif",
+          "space": "Graphic",
+          "project": "OSAMA HELAL",
+          "title": "Single visual 6Dec",
+          "notes": "",
+          "due": "2026-12-03",
+          "status": "To do",
+          "drive": "https://drive.google.com/drive/folders/1PsdXPs-86bsiY6Qr7CSjy9n-tac1SJfj",
+          "drive_missing": false,
+          "assigned_at": "2026-11-28",
+          "month": "2026-11",
+          "created_by": "Nouran",
+          "created_at": "2026-11-28T21:15:16.016Z",
+          "updated_at": "2026-11-28T21:15:16.016Z",
           "updated_by": "Nouran",
           "revisions": 0,
           "first_progress_at": "",
