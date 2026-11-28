@@ -702,7 +702,7 @@
       "frozen_at": "2026-10-31T22:04:31.848Z"
     },
     "2026-11": {
-      "updated_at": "2026-11-28T20:57:38.641Z",
+      "updated_at": "2026-11-28T20:57:45.954Z",
       "people": {
         "Amr": {
           "open": 0,
@@ -715,13 +715,13 @@
           "live": 0
         },
         "Seif": {
-          "open": 9,
+          "open": 8,
           "todo": 3,
           "progress": 1,
-          "review": 5,
-          "overdue": 5,
-          "done": 54,
-          "hours": 18.209188895663956,
+          "review": 4,
+          "overdue": 4,
+          "done": 55,
+          "hours": 17.777474576719577,
           "live": 2.25
         },
         "Moamen": {
@@ -767,8 +767,8 @@
       },
       "time": {
         "avgTodo": 25024,
-        "avgProgress": 1992,
-        "open": 13
+        "avgProgress": 1953,
+        "open": 12
       },
       "hr": {
         "people": {
@@ -10322,15 +10322,15 @@
           "title": "cover to reel of بزنس بالبلدي",
           "notes": "",
           "due": "2026-11-24",
-          "status": "Review",
+          "status": "Done",
           "drive": "https://drive.google.com/drive/folders/15HKsA2xyjhiJGh19ty4yWrlhdqSgHVoU?usp=sharing",
           "drive_missing": false,
           "assigned_at": "2026-11-22",
           "month": "2026-11",
           "created_by": "Gehad Helal",
           "created_at": "2026-11-22T19:30:51.982Z",
-          "updated_at": "2026-11-26T12:08:23.200Z",
-          "updated_by": "Seif",
+          "updated_at": "2026-11-28T20:57:41.543Z",
+          "updated_by": "Nouran",
           "revisions": 0,
           "first_progress_at": "2026-11-26T12:03:45.325Z",
           "progress_started_at": "",
@@ -10351,7 +10351,11 @@
           "progress_hours": 0.0771875,
           "review_at": "2026-11-26T12:08:23.200Z",
           "first_review_at": "2026-11-26T12:08:23.200Z",
-          "delivered_on": "2026-11-26"
+          "delivered_on": "2026-11-26",
+          "done_at": "2026-11-28T20:57:41.540Z",
+          "done_on": "2026-11-28",
+          "done_month": "2026-11",
+          "done_by": "Nouran"
         }
       ]
     },
