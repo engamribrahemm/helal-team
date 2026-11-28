@@ -702,7 +702,7 @@
       "frozen_at": "2026-10-31T22:04:31.848Z"
     },
     "2026-11": {
-      "updated_at": "2026-11-28T21:18:04.414Z",
+      "updated_at": "2026-11-28T21:18:40.154Z",
       "people": {
         "Amr": {
           "open": 0,
@@ -766,7 +766,7 @@
         }
       },
       "time": {
-        "avgTodo": 13662,
+        "avgTodo": 12524,
         "avgProgress": 1881,
         "open": 16
       },
@@ -10835,7 +10835,7 @@
           "who": "Seif",
           "space": "Graphic",
           "project": "OSAMA HELAL",
-          "title": "Carousel 4Slides",
+          "title": "Carousel 4Slides 10 Dec",
           "notes": "",
           "due": "2026-12-04",
           "status": "To do",
@@ -10845,7 +10845,7 @@
           "month": "2026-11",
           "created_by": "Nouran",
           "created_at": "2026-11-28T21:18:04.236Z",
-          "updated_at": "2026-11-28T21:18:04.236Z",
+          "updated_at": "2026-11-28T21:18:40.022Z",
           "updated_by": "Nouran",
           "revisions": 0,
           "first_progress_at": "",
