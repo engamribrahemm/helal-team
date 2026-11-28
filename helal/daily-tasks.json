@@ -702,7 +702,7 @@
       "frozen_at": "2026-10-31T22:04:31.848Z"
     },
     "2026-11": {
-      "updated_at": "2026-11-28T21:19:47.671Z",
+      "updated_at": "2026-11-28T21:20:39.087Z",
       "people": {
         "Amr": {
           "open": 0,
@@ -715,14 +715,14 @@
           "live": 0
         },
         "Seif": {
-          "open": 14,
-          "todo": 12,
+          "open": 15,
+          "todo": 13,
           "progress": 1,
           "review": 1,
           "overdue": 1,
           "done": 58,
-          "hours": 16.626803808641977,
-          "live": 2.6166666666666667
+          "hours": 16.627174179012346,
+          "live": 2.6333333333333333
         },
         "Moamen": {
           "open": 0,
@@ -751,8 +751,8 @@
           "review": 0,
           "overdue": 1,
           "done": 6,
-          "hours": 101.08088537037038,
-          "live": 145.85
+          "hours": 101.08644092592594,
+          "live": 145.86666666666667
         },
         "Nouran": {
           "open": 0,
@@ -766,9 +766,9 @@
         }
       },
       "time": {
-        "avgTodo": 11562,
+        "avgTodo": 10737,
         "avgProgress": 1881,
-        "open": 18
+        "open": 19
       },
       "hr": {
         "people": {
@@ -10894,6 +10894,33 @@
           "created_by": "Nouran",
           "created_at": "2026-11-28T21:19:47.510Z",
           "updated_at": "2026-11-28T21:19:47.510Z",
+          "updated_by": "Nouran",
+          "revisions": 0,
+          "first_progress_at": "",
+          "progress_started_at": ""
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "source": "Helal board",
+      "tasks": [
+        {
+          "id": "t-20261210-seif-mx0wznyq",
+          "who": "Seif",
+          "space": "Graphic",
+          "project": "OSAMA HELAL",
+          "title": "Carousel 5Slides 13Dec",
+          "notes": "",
+          "due": "2026-12-10",
+          "status": "To do",
+          "drive": "https://drive.google.com/drive/folders/1PsdXPs-86bsiY6Qr7CSjy9n-tac1SJfj",
+          "drive_missing": false,
+          "assigned_at": "2026-11-28",
+          "month": "2026-11",
+          "created_by": "Nouran",
+          "created_at": "2026-11-28T21:20:38.933Z",
+          "updated_at": "2026-11-28T21:20:38.933Z",
           "updated_by": "Nouran",
           "revisions": 0,
           "first_progress_at": "",
