@@ -3,6 +3,20 @@
   "reset_at": "2026-09-05T14:12:00.000Z",
   "reports": [
     {
+      "id": "r-mx2cant4",
+      "who": "Nouran",
+      "date": "2026-11-29",
+      "finished": "Daily Work Report – Sunday, November 29, 2026\n\nCompleted:\n- Published Osama Helal's TikTok  for today.\n- Scheduled the content Seif uploaded for Osama Helal.\n- Scheduled Osama Helal's content for tomorrow.\n- Uploaded the tasks for Osama's December designs.\n\nPending:\n- Helal TikTok: waiting for the correct password.\n- Ahmed El Dalil TikTok: waiting for access.",
+      "unfinished": "",
+      "drive": "",
+      "need_review": false,
+      "place": "Remote",
+      "blockers": [],
+      "finished_tasks": [],
+      "done_task_ids": [],
+      "created_at": "2026-11-29T21:16:52.360Z"
+    },
+    {
       "id": "r-mx0wlbg5",
       "who": "Nouran",
       "date": "2026-11-28",
