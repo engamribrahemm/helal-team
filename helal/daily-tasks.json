@@ -819,6 +819,127 @@
           }
         }
       },
+      "frozen": true,
+      "frozen_at": "2026-12-01T10:54:33.554Z"
+    },
+    "2026-12": {
+      "updated_at": "2026-12-01T10:54:33.835Z",
+      "people": {
+        "Amr": {
+          "open": 0,
+          "todo": 0,
+          "progress": 0,
+          "review": 0,
+          "overdue": 0,
+          "done": 0,
+          "hours": 0,
+          "live": 0
+        },
+        "Seif": {
+          "open": 15,
+          "todo": 13,
+          "progress": 1,
+          "review": 1,
+          "overdue": 5,
+          "done": 0,
+          "hours": 64.2,
+          "live": 64.2
+        },
+        "Moamen": {
+          "open": 0,
+          "todo": 0,
+          "progress": 0,
+          "review": 0,
+          "overdue": 0,
+          "done": 0,
+          "hours": 0,
+          "live": 0
+        },
+        "Rahma": {
+          "open": 0,
+          "todo": 0,
+          "progress": 0,
+          "review": 0,
+          "overdue": 0,
+          "done": 0,
+          "hours": 0,
+          "live": 0
+        },
+        "Gehad Helal": {
+          "open": 1,
+          "todo": 0,
+          "progress": 1,
+          "review": 0,
+          "overdue": 1,
+          "done": 0,
+          "hours": 207.43333333333334,
+          "live": 207.43333333333334
+        },
+        "Nouran": {
+          "open": 0,
+          "todo": 0,
+          "progress": 0,
+          "review": 0,
+          "overdue": 0,
+          "done": 0,
+          "hours": 0,
+          "live": 0
+        }
+      },
+      "time": {
+        "avgTodo": 13088,
+        "avgProgress": 8149,
+        "open": 19
+      },
+      "hr": {
+        "people": {
+          "Seif": {
+            "delivery": 0,
+            "quality": 0,
+            "revisions": 0,
+            "creativity": 0,
+            "total": 0,
+            "attitude": 0,
+            "reviews": 0
+          },
+          "Moamen": {
+            "delivery": 0,
+            "quality": 0,
+            "revisions": 0,
+            "creativity": 0,
+            "total": 0,
+            "attitude": 0,
+            "reviews": 0
+          },
+          "Rahma": {
+            "delivery": 0,
+            "quality": 0,
+            "revisions": 0,
+            "creativity": 0,
+            "total": 0,
+            "attitude": 0,
+            "reviews": 0
+          },
+          "Gehad Helal": {
+            "delivery": 0,
+            "quality": 0,
+            "revisions": 0,
+            "creativity": 0,
+            "total": 0,
+            "attitude": 0,
+            "reviews": 0
+          },
+          "Nouran": {
+            "delivery": 0,
+            "quality": 0,
+            "revisions": 0,
+            "creativity": 0,
+            "total": 0,
+            "attitude": 0,
+            "reviews": 0
+          }
+        }
+      },
       "frozen": false
     }
   },
