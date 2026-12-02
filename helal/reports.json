@@ -3,6 +3,22 @@
   "reset_at": "2026-09-05T14:12:00.000Z",
   "reports": [
     {
+      "id": "r-mx6ko9vj",
+      "who": "Nouran",
+      "date": "2026-12-02",
+      "finished": "Daily Work Report – Wednesday, December 2, 2026\n\nCompleted:\n• Followed up with the MEDC contact on the new calendar. Waiting for it to start working on it.\n• Followed up on Blushed's materials. Waiting for the materials to start working on them.\n• Followed up on the guide. Waiting for it.\n• Will continue Osama's content as soon as I'm notified.",
+      "unfinished": "",
+      "drive": "",
+      "need_review": false,
+      "place": "Remote",
+      "blockers": [
+        "Waiting client"
+      ],
+      "finished_tasks": [],
+      "done_task_ids": [],
+      "created_at": "2026-12-02T20:22:29.119Z"
+    },
+    {
       "id": "r-mx54tlim",
       "who": "Nouran",
       "date": "2026-12-01",
