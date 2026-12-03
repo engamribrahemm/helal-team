@@ -3,6 +3,22 @@
   "reset_at": "2026-09-05T14:12:00.000Z",
   "reports": [
     {
+      "id": "r-mx7wc473",
+      "who": "Nouran",
+      "date": "2026-12-03",
+      "finished": "Daily Work Report – Thursday, December 3, 2026\n\nCompleted:\n• Followed up with the MEDC contact on the new calendar. Waiting for it to start working on it.\n• Followed up on Blushed's materials. Waiting for the materials to start working on them.\n• Followed up on Ahmed El Dalil. Waiting for the materials.\n• Following up with Jihad so the carousel project gets posted on Helal.\n• Will continue Osama's content as soon as I'm notified.",
+      "unfinished": "",
+      "drive": "",
+      "need_review": false,
+      "place": "Remote",
+      "blockers": [
+        "Waiting client"
+      ],
+      "finished_tasks": [],
+      "done_task_ids": [],
+      "created_at": "2026-12-03T18:36:43.455Z"
+    },
+    {
       "id": "r-mx6ko9vj",
       "who": "Nouran",
       "date": "2026-12-02",
