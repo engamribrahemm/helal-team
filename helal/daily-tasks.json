@@ -823,7 +823,7 @@
       "frozen_at": "2026-12-01T10:54:33.554Z"
     },
     "2026-12": {
-      "updated_at": "2026-12-04T12:51:50.927Z",
+      "updated_at": "2026-12-04T12:52:20.031Z",
       "people": {
         "Amr": {
           "open": 0,
@@ -836,13 +836,13 @@
           "live": 0
         },
         "Seif": {
-          "open": 15,
+          "open": 14,
           "todo": 14,
           "progress": 0,
-          "review": 1,
-          "overdue": 9,
-          "done": 1,
-          "hours": 0.03077611111111111,
+          "review": 0,
+          "overdue": 8,
+          "done": 2,
+          "hours": 68.77950555555556,
           "live": 0
         },
         "Moamen": {
@@ -888,8 +888,8 @@
       },
       "time": {
         "avgTodo": 16496,
-        "avgProgress": 2,
-        "open": 19
+        "avgProgress": 4127,
+        "open": 18
       },
       "hr": {
         "people": {
@@ -10737,15 +10737,15 @@
           "title": "2single visual & carousel   30 november",
           "notes": "",
           "due": "2026-11-28",
-          "status": "Review",
+          "status": "Done",
           "drive": "https://drive.google.com/drive/folders/15HKsA2xyjhiJGh19ty4yWrlhdqSgHVoU?usp=sharing",
           "drive_missing": false,
           "assigned_at": "2026-11-22",
           "month": "2026-11",
           "created_by": "Gehad Helal",
           "created_at": "2026-11-22T19:33:23.574Z",
-          "updated_at": "2026-12-04T12:13:44.805Z",
-          "updated_by": "Seif",
+          "updated_at": "2026-12-04T12:52:19.906Z",
+          "updated_by": "Gehad Helal",
           "revisions": 0,
           "first_progress_at": "2026-11-28T18:42:03.159Z",
           "progress_started_at": "",
@@ -10766,7 +10766,11 @@
           "progress_hours": 137.528235,
           "review_at": "2026-12-04T12:13:44.805Z",
           "first_review_at": "2026-12-04T12:13:44.805Z",
-          "delivered_on": "2026-12-04"
+          "delivered_on": "2026-12-04",
+          "done_at": "2026-12-04T12:52:19.905Z",
+          "done_on": "2026-12-04",
+          "done_month": "2026-12",
+          "done_by": "Gehad Helal"
         }
       ]
     },
