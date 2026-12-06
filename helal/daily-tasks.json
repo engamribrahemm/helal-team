@@ -124,7 +124,9 @@
     "t-20261130-seif-mx0w3761",
     "t-20261130-seif-mx0w3olw",
     "t-20261205-seif-mx0wykac",
-    "t-20261205-seif-mx0wxnrh"
+    "t-20261205-seif-mx0wxnrh",
+    "t-20261204-seif-mx0wwclm",
+    "t-20261204-seif-mx0wvmu8"
   ],
   "statuses": [
     "To do",
@@ -830,7 +832,7 @@
       "frozen_at": "2026-12-01T10:54:33.554Z"
     },
     "2026-12": {
-      "updated_at": "2026-12-06T12:35:50.885Z",
+      "updated_at": "2026-12-06T12:35:59.989Z",
       "people": {
         "Amr": {
           "open": 0,
@@ -843,11 +845,11 @@
           "live": 0
         },
         "Seif": {
-          "open": 10,
-          "todo": 10,
+          "open": 7,
+          "todo": 7,
           "progress": 0,
           "review": 0,
-          "overdue": 8,
+          "overdue": 5,
           "done": 2,
           "hours": 68.77950555555556,
           "live": 0
@@ -894,9 +896,9 @@
         }
       },
       "time": {
-        "avgTodo": 21926,
+        "avgTodo": 25205,
         "avgProgress": 4127,
-        "open": 14
+        "open": 11
       },
       "hr": {
         "people": {
@@ -10891,54 +10893,6 @@
           "created_by": "Nouran",
           "created_at": "2026-11-28T21:16:56.122Z",
           "updated_at": "2026-11-28T21:16:56.122Z",
-          "updated_by": "Nouran",
-          "revisions": 0,
-          "first_progress_at": "",
-          "progress_started_at": ""
-        }
-      ]
-    },
-    {
-      "date": "2026-12-04",
-      "source": "Helal board",
-      "tasks": [
-        {
-          "id": "t-20261204-seif-mx0wvmu8",
-          "who": "Seif",
-          "space": "Graphic",
-          "project": "OSAMA HELAL",
-          "title": "Single visual 9Dec",
-          "notes": "",
-          "due": "2026-12-04",
-          "status": "To do",
-          "drive": "https://drive.google.com/drive/folders/1PsdXPs-86bsiY6Qr7CSjy9n-tac1SJfj",
-          "drive_missing": false,
-          "assigned_at": "2026-11-28",
-          "month": "2026-11",
-          "created_by": "Nouran",
-          "created_at": "2026-11-28T21:17:30.850Z",
-          "updated_at": "2026-11-28T21:17:30.850Z",
-          "updated_by": "Nouran",
-          "revisions": 0,
-          "first_progress_at": "",
-          "progress_started_at": ""
-        },
-        {
-          "id": "t-20261204-seif-mx0wwclm",
-          "who": "Seif",
-          "space": "Graphic",
-          "project": "OSAMA HELAL",
-          "title": "Carousel 4Slides 10 Dec",
-          "notes": "",
-          "due": "2026-12-04",
-          "status": "To do",
-          "drive": "https://drive.google.com/drive/folders/1PsdXPs-86bsiY6Qr7CSjy9n-tac1SJfj",
-          "drive_missing": false,
-          "assigned_at": "2026-11-28",
-          "month": "2026-11",
-          "created_by": "Nouran",
-          "created_at": "2026-11-28T21:18:04.236Z",
-          "updated_at": "2026-11-28T21:18:40.022Z",
           "updated_by": "Nouran",
           "revisions": 0,
           "first_progress_at": "",
