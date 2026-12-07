@@ -839,7 +839,7 @@
       "frozen_at": "2026-12-01T10:54:33.554Z"
     },
     "2026-12": {
-      "updated_at": "2026-12-07T15:55:00.427Z",
+      "updated_at": "2026-12-07T15:55:29.703Z",
       "people": {
         "Amr": {
           "open": 0,
@@ -872,8 +872,8 @@
           "live": 0
         },
         "Rahma": {
-          "open": 8,
-          "todo": 8,
+          "open": 9,
+          "todo": 9,
           "progress": 0,
           "review": 0,
           "overdue": 0,
@@ -903,9 +903,9 @@
         }
       },
       "time": {
-        "avgTodo": 18974,
+        "avgTodo": 18975,
         "avgProgress": 4127,
-        "open": 13
+        "open": 14
       },
       "hr": {
         "people": {
@@ -11026,6 +11026,33 @@
           "created_by": "Nouran",
           "created_at": "2026-12-07T15:55:00.292Z",
           "updated_at": "2026-12-07T15:55:00.292Z",
+          "updated_by": "Nouran",
+          "revisions": 0,
+          "first_progress_at": "",
+          "progress_started_at": ""
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "source": "Helal board",
+      "tasks": [
+        {
+          "id": "t-20261217-rahma-mxdgc6ew",
+          "who": "Rahma",
+          "space": "Graphic",
+          "project": "MEDC",
+          "title": "Professional Business Management & Planning",
+          "notes": "",
+          "due": "2026-12-17",
+          "status": "To do",
+          "drive": "https://drive.google.com/drive/folders/1SCQhGFHYIs55JC9WQWU8u3P7KhIeu3Ov",
+          "drive_missing": false,
+          "assigned_at": "2026-12-07",
+          "month": "2026-12",
+          "created_by": "Nouran",
+          "created_at": "2026-12-07T15:55:29.530Z",
+          "updated_at": "2026-12-07T15:55:29.531Z",
           "updated_by": "Nouran",
           "revisions": 0,
           "first_progress_at": "",
