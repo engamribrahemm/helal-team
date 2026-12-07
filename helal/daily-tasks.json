@@ -132,7 +132,8 @@
     "t-20261202-seif-mx0wqw28",
     "t-20261202-seif-mx0ws0b8",
     "t-20261203-seif-mx0wsqsv",
-    "t-20261208-seif-mx8zrv4m"
+    "t-20261208-seif-mx8zrv4m",
+    "t-20261210-seif-mx0wznyq"
   ],
   "statuses": [
     "To do",
@@ -838,7 +839,7 @@
       "frozen_at": "2026-12-01T10:54:33.554Z"
     },
     "2026-12": {
-      "updated_at": "2026-12-07T15:48:33.785Z",
+      "updated_at": "2026-12-07T15:50:03.703Z",
       "people": {
         "Amr": {
           "open": 0,
@@ -851,8 +852,8 @@
           "live": 0
         },
         "Seif": {
-          "open": 2,
-          "todo": 2,
+          "open": 1,
+          "todo": 1,
           "progress": 0,
           "review": 0,
           "overdue": 0,
@@ -902,9 +903,9 @@
         }
       },
       "time": {
-        "avgTodo": 28902,
+        "avgTodo": 23713,
         "avgProgress": 4127,
-        "open": 10
+        "open": 9
       },
       "hr": {
         "people": {
@@ -10847,27 +10848,6 @@
       "date": "2026-12-10",
       "source": "Helal board",
       "tasks": [
-        {
-          "id": "t-20261210-seif-mx0wznyq",
-          "who": "Seif",
-          "space": "Graphic",
-          "project": "OSAMA HELAL",
-          "title": "Carousel 5Slides 13Dec",
-          "notes": "",
-          "due": "2026-12-10",
-          "status": "To do",
-          "drive": "https://drive.google.com/drive/folders/1PsdXPs-86bsiY6Qr7CSjy9n-tac1SJfj",
-          "drive_missing": false,
-          "assigned_at": "2026-11-28",
-          "month": "2026-11",
-          "created_by": "Nouran",
-          "created_at": "2026-11-28T21:20:38.933Z",
-          "updated_at": "2026-11-28T21:20:38.933Z",
-          "updated_by": "Nouran",
-          "revisions": 0,
-          "first_progress_at": "",
-          "progress_started_at": ""
-        },
         {
           "id": "t-20261210-rahma-mxdfzmau",
           "who": "Rahma",
