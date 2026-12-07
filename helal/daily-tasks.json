@@ -838,7 +838,7 @@
       "frozen_at": "2026-12-01T10:54:33.554Z"
     },
     "2026-12": {
-      "updated_at": "2026-12-07T15:45:43.787Z",
+      "updated_at": "2026-12-07T15:47:41.619Z",
       "people": {
         "Amr": {
           "open": 0,
@@ -871,8 +871,8 @@
           "live": 0
         },
         "Rahma": {
-          "open": 2,
-          "todo": 2,
+          "open": 3,
+          "todo": 3,
           "progress": 0,
           "review": 0,
           "overdue": 0,
@@ -902,9 +902,9 @@
         }
       },
       "time": {
-        "avgTodo": 33716,
+        "avgTodo": 28901,
         "avgProgress": 4127,
-        "open": 8
+        "open": 9
       },
       "hr": {
         "people": {
@@ -10884,6 +10884,33 @@
           "created_by": "Nouran",
           "created_at": "2026-12-07T15:45:43.592Z",
           "updated_at": "2026-12-07T15:45:43.592Z",
+          "updated_by": "Nouran",
+          "revisions": 0,
+          "first_progress_at": "",
+          "progress_started_at": ""
+        }
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "source": "Helal board",
+      "tasks": [
+        {
+          "id": "t-20261211-rahma-mxdg2564",
+          "who": "Rahma",
+          "space": "Graphic",
+          "project": "MEDC",
+          "title": "تحليل القوائم المالية",
+          "notes": "",
+          "due": "2026-12-11",
+          "status": "To do",
+          "drive": "https://drive.google.com/drive/folders/1SCQhGFHYIs55JC9WQWU8u3P7KhIeu3Ov",
+          "drive_missing": false,
+          "assigned_at": "2026-12-07",
+          "month": "2026-12",
+          "created_by": "Nouran",
+          "created_at": "2026-12-07T15:47:41.358Z",
+          "updated_at": "2026-12-07T15:47:41.358Z",
           "updated_by": "Nouran",
           "revisions": 0,
           "first_progress_at": "",
