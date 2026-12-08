@@ -3,6 +3,22 @@
   "reset_at": "2026-09-05T14:12:00.000Z",
   "reports": [
     {
+      "id": "r-mxe1ao21",
+      "who": "Nouran",
+      "date": "2026-12-08",
+      "finished": "Daily Work Report – Monday 7 & Tuesday 8 December 2026\n\nCompleted:\n• Assigned the MEDC design tasks to Rahma.\n• Followed up with Seif on the Helal designs.\n• Followed up with the MEDC contact on the new calendar, waiting for the go-ahead to start on it.\n• Followed up on Blushed's materials, waiting for them.\n• Followed up on Ahmed El Dalil's materials, waiting for them.\n• Followed up with Jihad so the carousel gets posted on Helal.",
+      "unfinished": "",
+      "drive": "",
+      "need_review": false,
+      "place": "Remote",
+      "blockers": [
+        "Waiting client"
+      ],
+      "finished_tasks": [],
+      "done_task_ids": [],
+      "created_at": "2026-12-08T01:42:11.017Z"
+    },
+    {
       "id": "r-mxcaj4uy",
       "who": "Nouran",
       "date": "2026-12-06",
