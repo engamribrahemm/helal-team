@@ -839,7 +839,7 @@
       "frozen_at": "2026-12-01T10:54:33.554Z"
     },
     "2026-12": {
-      "updated_at": "2026-12-09T19:00:19.580Z",
+      "updated_at": "2026-12-09T19:14:30.840Z",
       "people": {
         "Amr": {
           "open": 0,
@@ -853,8 +853,8 @@
         },
         "Seif": {
           "open": 16,
-          "todo": 16,
-          "progress": 0,
+          "todo": 15,
+          "progress": 1,
           "review": 0,
           "overdue": 1,
           "done": 2,
@@ -903,7 +903,7 @@
         }
       },
       "time": {
-        "avgTodo": 14350,
+        "avgTodo": 12598,
         "avgProgress": 4127,
         "open": 20
       },
@@ -10829,18 +10829,20 @@
           "title": "Sales Planning & Forecasting 2027",
           "notes": "",
           "due": "2026-12-09",
-          "status": "To do",
+          "status": "In progress",
           "drive": "https://drive.google.com/drive/folders/1SCQhGFHYIs55JC9WQWU8u3P7KhIeu3Ov",
           "drive_missing": false,
           "assigned_at": "2026-12-07",
           "month": "2026-12",
           "created_by": "Nouran",
           "created_at": "2026-12-07T15:28:45.395Z",
-          "updated_at": "2026-12-09T18:53:54.682Z",
-          "updated_by": "Nouran",
+          "updated_at": "2026-12-09T19:14:30.817Z",
+          "updated_by": "Seif",
           "revisions": 0,
-          "first_progress_at": "",
-          "progress_started_at": ""
+          "first_progress_at": "2026-12-09T19:14:30.817Z",
+          "progress_started_at": "2026-12-09T19:14:30.817Z",
+          "time_log": [],
+          "start_on": "2026-12-09"
         }
       ]
     },
