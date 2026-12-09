@@ -839,7 +839,7 @@
       "frozen_at": "2026-12-01T10:54:33.554Z"
     },
     "2026-12": {
-      "updated_at": "2026-12-09T18:56:40.936Z",
+      "updated_at": "2026-12-09T18:56:49.249Z",
       "people": {
         "Amr": {
           "open": 0,
@@ -852,8 +852,8 @@
           "live": 0
         },
         "Seif": {
-          "open": 9,
-          "todo": 9,
+          "open": 10,
+          "todo": 10,
           "progress": 0,
           "review": 0,
           "overdue": 1,
@@ -872,8 +872,8 @@
           "live": 0
         },
         "Rahma": {
-          "open": 1,
-          "todo": 1,
+          "open": 0,
+          "todo": 0,
           "progress": 0,
           "review": 0,
           "overdue": 0,
@@ -10904,7 +10904,7 @@
       "tasks": [
         {
           "id": "t-20261212-rahma-mxdg39hx",
-          "who": "Rahma",
+          "who": "Seif",
           "space": "Graphic",
           "project": "MEDC",
           "title": "Microsoft Power BI",
@@ -10917,7 +10917,7 @@
           "month": "2026-12",
           "created_by": "Nouran",
           "created_at": "2026-12-07T15:48:33.623Z",
-          "updated_at": "2026-12-07T15:48:33.623Z",
+          "updated_at": "2026-12-09T18:56:47.118Z",
           "updated_by": "Nouran",
           "revisions": 0,
           "first_progress_at": "",
