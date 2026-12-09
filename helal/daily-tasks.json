@@ -839,7 +839,7 @@
       "frozen_at": "2026-12-01T10:54:33.554Z"
     },
     "2026-12": {
-      "updated_at": "2026-12-09T18:56:06.458Z",
+      "updated_at": "2026-12-09T18:56:24.720Z",
       "people": {
         "Amr": {
           "open": 0,
@@ -852,8 +852,8 @@
           "live": 0
         },
         "Seif": {
-          "open": 7,
-          "todo": 7,
+          "open": 8,
+          "todo": 8,
           "progress": 0,
           "review": 0,
           "overdue": 1,
@@ -872,8 +872,8 @@
           "live": 0
         },
         "Rahma": {
-          "open": 3,
-          "todo": 3,
+          "open": 2,
+          "todo": 2,
           "progress": 0,
           "review": 0,
           "overdue": 0,
@@ -10931,7 +10931,7 @@
       "tasks": [
         {
           "id": "t-20261213-rahma-mxdg8x4d",
-          "who": "Rahma",
+          "who": "Seif",
           "space": "Graphic",
           "project": "MEDC",
           "title": "Business Communication & Professional Etiquette",
@@ -10944,7 +10944,7 @@
           "month": "2026-12",
           "created_by": "Nouran",
           "created_at": "2026-12-07T15:52:57.520Z",
-          "updated_at": "2026-12-07T15:52:57.520Z",
+          "updated_at": "2026-12-09T18:56:11.860Z",
           "updated_by": "Nouran",
           "revisions": 0,
           "first_progress_at": "",
