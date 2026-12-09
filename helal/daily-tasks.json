@@ -839,7 +839,7 @@
       "frozen_at": "2026-12-01T10:54:33.554Z"
     },
     "2026-12": {
-      "updated_at": "2026-12-09T18:55:32.678Z",
+      "updated_at": "2026-12-09T18:55:41.195Z",
       "people": {
         "Amr": {
           "open": 0,
@@ -852,8 +852,8 @@
           "live": 0
         },
         "Seif": {
-          "open": 4,
-          "todo": 4,
+          "open": 5,
+          "todo": 5,
           "progress": 0,
           "review": 0,
           "overdue": 1,
@@ -872,8 +872,8 @@
           "live": 0
         },
         "Rahma": {
-          "open": 6,
-          "todo": 6,
+          "open": 5,
+          "todo": 5,
           "progress": 0,
           "review": 0,
           "overdue": 0,
@@ -11012,7 +11012,7 @@
       "tasks": [
         {
           "id": "t-20261216-rahma-mxdgbjuq",
-          "who": "Rahma",
+          "who": "Seif",
           "space": "Graphic",
           "project": "MEDC",
           "title": "Learning Needs Analysis & Performance Improvement",
@@ -11025,7 +11025,7 @@
           "month": "2026-12",
           "created_by": "Nouran",
           "created_at": "2026-12-07T15:55:00.292Z",
-          "updated_at": "2026-12-07T15:55:00.292Z",
+          "updated_at": "2026-12-09T18:55:39.978Z",
           "updated_by": "Nouran",
           "revisions": 0,
           "first_progress_at": "",
