@@ -839,7 +839,7 @@
       "frozen_at": "2026-12-01T10:54:33.554Z"
     },
     "2026-12": {
-      "updated_at": "2026-12-09T18:53:54.830Z",
+      "updated_at": "2026-12-09T18:54:15.967Z",
       "people": {
         "Amr": {
           "open": 0,
@@ -852,8 +852,8 @@
           "live": 0
         },
         "Seif": {
-          "open": 2,
-          "todo": 2,
+          "open": 3,
+          "todo": 3,
           "progress": 0,
           "review": 0,
           "overdue": 1,
@@ -872,8 +872,8 @@
           "live": 0
         },
         "Rahma": {
-          "open": 8,
-          "todo": 8,
+          "open": 7,
+          "todo": 7,
           "progress": 0,
           "review": 0,
           "overdue": 0,
@@ -903,7 +903,7 @@
         }
       },
       "time": {
-        "avgTodo": 17654,
+        "avgTodo": 17655,
         "avgProgress": 4127,
         "open": 14
       },
@@ -10850,7 +10850,7 @@
       "tasks": [
         {
           "id": "t-20261210-rahma-mxdfzmau",
-          "who": "Rahma",
+          "who": "Seif",
           "space": "Graphic",
           "project": "MEDC",
           "title": "How to Communicate and Negotiate with Buyer",
@@ -10863,7 +10863,7 @@
           "month": "2026-12",
           "created_by": "Nouran",
           "created_at": "2026-12-07T15:45:43.592Z",
-          "updated_at": "2026-12-07T15:45:43.592Z",
+          "updated_at": "2026-12-09T18:54:15.756Z",
           "updated_by": "Nouran",
           "revisions": 0,
           "first_progress_at": "",
