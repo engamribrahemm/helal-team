@@ -839,7 +839,7 @@
       "frozen_at": "2026-12-01T10:54:33.554Z"
     },
     "2026-12": {
-      "updated_at": "2026-12-09T19:18:47.613Z",
+      "updated_at": "2026-12-09T20:19:35.204Z",
       "people": {
         "Amr": {
           "open": 0,
@@ -854,12 +854,12 @@
         "Seif": {
           "open": 16,
           "todo": 13,
-          "progress": 3,
-          "review": 0,
+          "progress": 2,
+          "review": 1,
           "overdue": 1,
           "done": 2,
-          "hours": 45.875225925925925,
-          "live": 0.06666666666666667
+          "hours": 34.89808611111112,
+          "live": 2.033333333333333
         },
         "Moamen": {
           "open": 0,
@@ -903,18 +903,18 @@
         }
       },
       "time": {
-        "avgTodo": 14175,
-        "avgProgress": 2753,
+        "avgTodo": 14236,
+        "avgProgress": 2094,
         "open": 20
       },
       "hr": {
         "people": {
           "Seif": {
-            "delivery": 1,
+            "delivery": 2,
             "quality": 0,
             "revisions": 0,
             "creativity": 0,
-            "total": 1,
+            "total": 2,
             "attitude": 0,
             "reviews": 0
           },
@@ -10829,20 +10829,33 @@
           "title": "Sales Planning & Forecasting 2027",
           "notes": "",
           "due": "2026-12-09",
-          "status": "In progress",
+          "status": "Review",
           "drive": "https://drive.google.com/drive/folders/1SCQhGFHYIs55JC9WQWU8u3P7KhIeu3Ov",
           "drive_missing": false,
           "assigned_at": "2026-12-07",
           "month": "2026-12",
           "created_by": "Nouran",
           "created_at": "2026-12-07T15:28:45.395Z",
-          "updated_at": "2026-12-09T19:14:30.817Z",
+          "updated_at": "2026-12-09T20:19:35.178Z",
           "updated_by": "Seif",
           "revisions": 0,
           "first_progress_at": "2026-12-09T19:14:30.817Z",
-          "progress_started_at": "2026-12-09T19:14:30.817Z",
-          "time_log": [],
-          "start_on": "2026-12-09"
+          "progress_started_at": "",
+          "time_log": [
+            {
+              "from": "In progress",
+              "to": "Review",
+              "started_at": "2026-12-09T19:14:30.817Z",
+              "ended_at": "2026-12-09T20:19:35.178Z",
+              "hours": 1.0845447222222222,
+              "by": "Seif"
+            }
+          ],
+          "start_on": "2026-12-09",
+          "progress_hours": 1.0845447222222222,
+          "review_at": "2026-12-09T20:19:35.178Z",
+          "first_review_at": "2026-12-09T20:19:35.178Z",
+          "delivered_on": "2026-12-09"
         }
       ]
     },
@@ -10879,20 +10892,33 @@
           "title": "شهادة Essential عربي",
           "notes": "",
           "due": "2026-12-10",
-          "status": "In progress",
+          "status": "Review",
           "drive": "https://drive.google.com/drive/folders/1SCQhGFHYIs55JC9WQWU8u3P7KhIeu3Ov",
           "drive_missing": false,
           "assigned_at": "2026-12-09",
           "month": "2026-12",
           "created_by": "Nouran",
           "created_at": "2026-12-09T18:57:48.043Z",
-          "updated_at": "2026-12-09T19:18:02.367Z",
+          "updated_at": "2026-12-09T20:19:35.997Z",
           "updated_by": "Seif",
           "revisions": 0,
           "first_progress_at": "2026-12-09T19:18:02.367Z",
-          "progress_started_at": "2026-12-09T19:18:02.367Z",
-          "time_log": [],
-          "start_on": "2026-12-09"
+          "progress_started_at": "",
+          "time_log": [
+            {
+              "from": "In progress",
+              "to": "Review",
+              "started_at": "2026-12-09T19:18:02.367Z",
+              "ended_at": "2026-12-09T20:19:35.997Z",
+              "hours": 1.0260083333333334,
+              "by": "Seif"
+            }
+          ],
+          "start_on": "2026-12-09",
+          "progress_hours": 1.0260083333333334,
+          "review_at": "2026-12-09T20:19:35.997Z",
+          "first_review_at": "2026-12-09T20:19:35.997Z",
+          "delivered_on": "2026-12-09"
         },
         {
           "id": "t-20261210-seif-mxghquuu",
@@ -10902,20 +10928,33 @@
           "title": "شهادة Essential English",
           "notes": "",
           "due": "2026-12-10",
-          "status": "In progress",
+          "status": "Review",
           "drive": "https://drive.google.com/drive/folders/1SCQhGFHYIs55JC9WQWU8u3P7KhIeu3Ov",
           "drive_missing": false,
           "assigned_at": "2026-12-09",
           "month": "2026-12",
           "created_by": "Nouran",
           "created_at": "2026-12-09T18:58:12.536Z",
-          "updated_at": "2026-12-09T19:18:04.036Z",
+          "updated_at": "2026-12-09T20:19:36.902Z",
           "updated_by": "Seif",
           "revisions": 0,
           "first_progress_at": "2026-12-09T19:18:04.036Z",
-          "progress_started_at": "2026-12-09T19:18:04.036Z",
-          "time_log": [],
-          "start_on": "2026-12-09"
+          "progress_started_at": "",
+          "time_log": [
+            {
+              "from": "In progress",
+              "to": "Review",
+              "started_at": "2026-12-09T19:18:04.036Z",
+              "ended_at": "2026-12-09T20:19:36.902Z",
+              "hours": 1.0257961111111111,
+              "by": "Seif"
+            }
+          ],
+          "start_on": "2026-12-09",
+          "progress_hours": 1.0257961111111111,
+          "review_at": "2026-12-09T20:19:36.902Z",
+          "first_review_at": "2026-12-09T20:19:36.902Z",
+          "delivered_on": "2026-12-09"
         }
       ]
     },
