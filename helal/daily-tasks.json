@@ -839,7 +839,7 @@
       "frozen_at": "2026-12-01T10:54:33.554Z"
     },
     "2026-12": {
-      "updated_at": "2026-12-09T20:19:35.204Z",
+      "updated_at": "2026-12-09T20:19:47.032Z",
       "people": {
         "Amr": {
           "open": 0,
@@ -854,12 +854,12 @@
         "Seif": {
           "open": 16,
           "todo": 13,
-          "progress": 2,
-          "review": 1,
+          "progress": 0,
+          "review": 3,
           "overdue": 1,
           "done": 2,
-          "hours": 34.89808611111112,
-          "live": 2.033333333333333
+          "hours": 68.77950555555556,
+          "live": 0
         },
         "Moamen": {
           "open": 0,
@@ -904,17 +904,17 @@
       },
       "time": {
         "avgTodo": 14236,
-        "avgProgress": 2094,
+        "avgProgress": 4127,
         "open": 20
       },
       "hr": {
         "people": {
           "Seif": {
-            "delivery": 2,
+            "delivery": 3,
             "quality": 0,
             "revisions": 0,
             "creativity": 0,
-            "total": 2,
+            "total": 3,
             "attitude": 0,
             "reviews": 0
           },
