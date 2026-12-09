@@ -839,7 +839,7 @@
       "frozen_at": "2026-12-01T10:54:33.554Z"
     },
     "2026-12": {
-      "updated_at": "2026-12-09T18:55:41.195Z",
+      "updated_at": "2026-12-09T18:55:58.361Z",
       "people": {
         "Amr": {
           "open": 0,
@@ -852,8 +852,8 @@
           "live": 0
         },
         "Seif": {
-          "open": 5,
-          "todo": 5,
+          "open": 6,
+          "todo": 6,
           "progress": 0,
           "review": 0,
           "overdue": 1,
@@ -872,8 +872,8 @@
           "live": 0
         },
         "Rahma": {
-          "open": 5,
-          "todo": 5,
+          "open": 4,
+          "todo": 4,
           "progress": 0,
           "review": 0,
           "overdue": 0,
@@ -903,7 +903,7 @@
         }
       },
       "time": {
-        "avgTodo": 17656,
+        "avgTodo": 17657,
         "avgProgress": 4127,
         "open": 14
       },
@@ -10985,7 +10985,7 @@
       "tasks": [
         {
           "id": "t-20261215-rahma-mxdgb4g2",
-          "who": "Rahma",
+          "who": "Seif",
           "space": "Graphic",
           "project": "MEDC",
           "title": "HR Business Partner",
@@ -10998,7 +10998,7 @@
           "month": "2026-12",
           "created_by": "Nouran",
           "created_at": "2026-12-07T15:54:40.324Z",
-          "updated_at": "2026-12-07T15:54:40.324Z",
+          "updated_at": "2026-12-09T18:55:58.012Z",
           "updated_by": "Nouran",
           "revisions": 0,
           "first_progress_at": "",
