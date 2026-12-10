@@ -839,7 +839,7 @@
       "frozen_at": "2026-12-01T10:54:33.554Z"
     },
     "2026-12": {
-      "updated_at": "2026-12-09T20:20:04.374Z",
+      "updated_at": "2026-12-10T07:51:00.259Z",
       "people": {
         "Amr": {
           "open": 0,
@@ -856,7 +856,7 @@
           "todo": 13,
           "progress": 0,
           "review": 3,
-          "overdue": 1,
+          "overdue": 2,
           "done": 2,
           "hours": 68.77950555555556,
           "live": 0
@@ -882,13 +882,13 @@
           "live": 0
         },
         "Gehad Helal": {
-          "open": 1,
+          "open": 0,
           "todo": 0,
           "progress": 0,
-          "review": 1,
-          "overdue": 1,
-          "done": 0,
-          "hours": 0,
+          "review": 0,
+          "overdue": 0,
+          "done": 1,
+          "hours": 222.2976522222222,
           "live": 0
         },
         "Nouran": {
@@ -903,9 +903,9 @@
         }
       },
       "time": {
-        "avgTodo": 14236,
-        "avgProgress": 4127,
-        "open": 20
+        "avgTodo": 14927,
+        "avgProgress": 7197,
+        "open": 19
       },
       "hr": {
         "people": {
@@ -9752,14 +9752,14 @@
           "title": "Reah out to Jewelry-  potential clients and offer our service for them",
           "notes": "",
           "due": "2026-11-18",
-          "status": "Review",
+          "status": "Done",
           "drive": "https://drive.google.com/drive/folders/15HKsA2xyjhiJGh19ty4yWrlhdqSgHVoU?usp=sharing",
           "drive_missing": false,
           "assigned_at": "2026-11-19",
           "month": "2026-11",
           "created_by": "Amr",
           "created_at": "2026-11-19T16:58:26.735Z",
-          "updated_at": "2026-12-02T01:45:42.168Z",
+          "updated_at": "2026-12-10T07:51:00.089Z",
           "updated_by": "Gehad Helal",
           "revisions": 0,
           "first_progress_at": "2026-11-22T19:27:50.619Z",
@@ -9781,7 +9781,11 @@
           "progress_hours": 222.2976522222222,
           "review_at": "2026-12-02T01:45:42.167Z",
           "first_review_at": "2026-12-02T01:45:42.167Z",
-          "delivered_on": "2026-12-02"
+          "delivered_on": "2026-12-02",
+          "done_at": "2026-12-10T07:51:00.089Z",
+          "done_on": "2026-12-10",
+          "done_month": "2026-12",
+          "done_by": "Gehad Helal"
         }
       ]
     },
