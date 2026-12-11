@@ -839,7 +839,7 @@
       "frozen_at": "2026-12-01T10:54:33.554Z"
     },
     "2026-12": {
-      "updated_at": "2026-12-10T20:35:53.024Z",
+      "updated_at": "2026-12-11T11:26:50.323Z",
       "people": {
         "Amr": {
           "open": 0,
@@ -853,10 +853,10 @@
         },
         "Seif": {
           "open": 15,
-          "todo": 13,
-          "progress": 0,
+          "todo": 12,
+          "progress": 1,
           "review": 2,
-          "overdue": 1,
+          "overdue": 4,
           "done": 3,
           "hours": 46.21451861111112,
           "live": 0
@@ -903,7 +903,7 @@
         }
       },
       "time": {
-        "avgTodo": 15692,
+        "avgTodo": 17322,
         "avgProgress": 5414,
         "open": 18
       },
@@ -10879,18 +10879,20 @@
           "title": "How to Communicate and Negotiate with Buyer",
           "notes": "",
           "due": "2026-12-10",
-          "status": "To do",
+          "status": "In progress",
           "drive": "https://drive.google.com/drive/folders/1SCQhGFHYIs55JC9WQWU8u3P7KhIeu3Ov",
           "drive_missing": false,
           "assigned_at": "2026-12-07",
           "month": "2026-12",
           "created_by": "Nouran",
           "created_at": "2026-12-07T15:45:43.592Z",
-          "updated_at": "2026-12-09T18:54:15.756Z",
-          "updated_by": "Nouran",
+          "updated_at": "2026-12-11T11:26:50.301Z",
+          "updated_by": "Seif",
           "revisions": 0,
-          "first_progress_at": "",
-          "progress_started_at": ""
+          "first_progress_at": "2026-12-11T11:26:50.301Z",
+          "progress_started_at": "2026-12-11T11:26:50.301Z",
+          "time_log": [],
+          "start_on": "2026-12-11"
         },
         {
           "id": "t-20261210-seif-mxghqbyh",
@@ -10978,18 +10980,20 @@
           "title": "تحليل القوائم المالية",
           "notes": "",
           "due": "2026-12-11",
-          "status": "To do",
+          "status": "In progress",
           "drive": "https://drive.google.com/drive/folders/1SCQhGFHYIs55JC9WQWU8u3P7KhIeu3Ov",
           "drive_missing": false,
           "assigned_at": "2026-12-07",
           "month": "2026-12",
           "created_by": "Nouran",
           "created_at": "2026-12-07T15:47:41.358Z",
-          "updated_at": "2026-12-09T18:56:40.781Z",
-          "updated_by": "Nouran",
+          "updated_at": "2026-12-11T11:26:51.728Z",
+          "updated_by": "Seif",
           "revisions": 0,
-          "first_progress_at": "",
-          "progress_started_at": ""
+          "first_progress_at": "2026-12-11T11:26:51.728Z",
+          "progress_started_at": "2026-12-11T11:26:51.728Z",
+          "time_log": [],
+          "start_on": "2026-12-11"
         },
         {
           "id": "t-20261211-seif-mxghrru8",
