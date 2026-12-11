@@ -839,7 +839,7 @@
       "frozen_at": "2026-12-01T10:54:33.554Z"
     },
     "2026-12": {
-      "updated_at": "2026-12-11T11:27:00.243Z",
+      "updated_at": "2026-12-11T11:27:08.415Z",
       "people": {
         "Amr": {
           "open": 0,
@@ -853,8 +853,8 @@
         },
         "Seif": {
           "open": 15,
-          "todo": 10,
-          "progress": 3,
+          "todo": 7,
+          "progress": 6,
           "review": 2,
           "overdue": 4,
           "done": 3,
@@ -903,7 +903,7 @@
         }
       },
       "time": {
-        "avgTodo": 19141,
+        "avgTodo": 23235,
         "avgProgress": 5414,
         "open": 18
       },
@@ -11151,18 +11151,20 @@
           "title": "ادارة المخازن - Warehousing Management",
           "notes": "",
           "due": "2026-12-14",
-          "status": "To do",
+          "status": "In progress",
           "drive": "https://drive.google.com/drive/folders/1SCQhGFHYIs55JC9WQWU8u3P7KhIeu3Ov",
           "drive_missing": false,
           "assigned_at": "2026-12-07",
           "month": "2026-12",
           "created_by": "Nouran",
           "created_at": "2026-12-07T15:53:24.672Z",
-          "updated_at": "2026-12-09T18:56:04.719Z",
-          "updated_by": "Nouran",
+          "updated_at": "2026-12-11T11:27:05.140Z",
+          "updated_by": "Seif",
           "revisions": 0,
-          "first_progress_at": "",
-          "progress_started_at": ""
+          "first_progress_at": "2026-12-11T11:27:05.140Z",
+          "progress_started_at": "2026-12-11T11:27:05.140Z",
+          "time_log": [],
+          "start_on": "2026-12-11"
         }
       ]
     },
@@ -11178,18 +11180,20 @@
           "title": "HR Business Partner",
           "notes": "",
           "due": "2026-12-15",
-          "status": "To do",
+          "status": "In progress",
           "drive": "https://drive.google.com/drive/folders/1SCQhGFHYIs55JC9WQWU8u3P7KhIeu3Ov",
           "drive_missing": false,
           "assigned_at": "2026-12-07",
           "month": "2026-12",
           "created_by": "Nouran",
           "created_at": "2026-12-07T15:54:40.324Z",
-          "updated_at": "2026-12-09T18:55:58.012Z",
-          "updated_by": "Nouran",
+          "updated_at": "2026-12-11T11:27:07.578Z",
+          "updated_by": "Seif",
           "revisions": 0,
-          "first_progress_at": "",
-          "progress_started_at": ""
+          "first_progress_at": "2026-12-11T11:27:07.578Z",
+          "progress_started_at": "2026-12-11T11:27:07.578Z",
+          "time_log": [],
+          "start_on": "2026-12-11"
         }
       ]
     },
@@ -11205,18 +11209,20 @@
           "title": "Learning Needs Analysis & Performance Improvement",
           "notes": "",
           "due": "2026-12-16",
-          "status": "To do",
+          "status": "In progress",
           "drive": "https://drive.google.com/drive/folders/1SCQhGFHYIs55JC9WQWU8u3P7KhIeu3Ov",
           "drive_missing": false,
           "assigned_at": "2026-12-07",
           "month": "2026-12",
           "created_by": "Nouran",
           "created_at": "2026-12-07T15:55:00.292Z",
-          "updated_at": "2026-12-09T18:55:39.978Z",
-          "updated_by": "Nouran",
+          "updated_at": "2026-12-11T11:27:10.106Z",
+          "updated_by": "Seif",
           "revisions": 0,
-          "first_progress_at": "",
-          "progress_started_at": ""
+          "first_progress_at": "2026-12-11T11:27:10.106Z",
+          "progress_started_at": "2026-12-11T11:27:10.106Z",
+          "time_log": [],
+          "start_on": "2026-12-11"
         }
       ]
     },
