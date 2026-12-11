@@ -839,7 +839,7 @@
       "frozen_at": "2026-12-01T10:54:33.554Z"
     },
     "2026-12": {
-      "updated_at": "2026-12-11T11:27:08.415Z",
+      "updated_at": "2026-12-11T11:27:15.899Z",
       "people": {
         "Amr": {
           "open": 0,
@@ -853,8 +853,8 @@
         },
         "Seif": {
           "open": 15,
-          "todo": 7,
-          "progress": 6,
+          "todo": 5,
+          "progress": 8,
           "review": 2,
           "overdue": 4,
           "done": 3,
@@ -903,7 +903,7 @@
         }
       },
       "time": {
-        "avgTodo": 23235,
+        "avgTodo": 27671,
         "avgProgress": 5414,
         "open": 18
       },
@@ -11238,18 +11238,20 @@
           "title": "Professional Business Management & Planning",
           "notes": "",
           "due": "2026-12-17",
-          "status": "To do",
+          "status": "In progress",
           "drive": "https://drive.google.com/drive/folders/1SCQhGFHYIs55JC9WQWU8u3P7KhIeu3Ov",
           "drive_missing": false,
           "assigned_at": "2026-12-07",
           "month": "2026-12",
           "created_by": "Nouran",
           "created_at": "2026-12-07T15:55:29.530Z",
-          "updated_at": "2026-12-09T18:55:32.539Z",
-          "updated_by": "Nouran",
+          "updated_at": "2026-12-11T11:27:13.172Z",
+          "updated_by": "Seif",
           "revisions": 0,
-          "first_progress_at": "",
-          "progress_started_at": ""
+          "first_progress_at": "2026-12-11T11:27:13.172Z",
+          "progress_started_at": "2026-12-11T11:27:13.172Z",
+          "time_log": [],
+          "start_on": "2026-12-11"
         }
       ]
     }
