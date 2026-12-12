@@ -839,7 +839,7 @@
       "frozen_at": "2026-12-01T10:54:33.554Z"
     },
     "2026-12": {
-      "updated_at": "2026-12-12T20:24:59.211Z",
+      "updated_at": "2026-12-12T20:25:07.613Z",
       "people": {
         "Amr": {
           "open": 0,
@@ -852,13 +852,13 @@
           "live": 0
         },
         "Seif": {
-          "open": 12,
+          "open": 9,
           "todo": 0,
           "progress": 0,
-          "review": 12,
+          "review": 9,
           "overdue": 4,
-          "done": 6,
-          "hours": 23.829222222222224,
+          "done": 9,
+          "hours": 16.373609938271603,
           "live": 0
         },
         "Moamen": {
@@ -904,8 +904,8 @@
       },
       "time": {
         "avgTodo": 70174,
-        "avgProgress": 3131,
-        "open": 15
+        "avgProgress": 2218,
+        "open": 12
       },
       "hr": {
         "people": {
@@ -11146,15 +11146,15 @@
           "title": "Microsoft Power BI",
           "notes": "",
           "due": "2026-12-12",
-          "status": "Review",
+          "status": "Done",
           "drive": "https://drive.google.com/drive/folders/1SCQhGFHYIs55JC9WQWU8u3P7KhIeu3Ov",
           "drive_missing": false,
           "assigned_at": "2026-12-07",
           "month": "2026-12",
           "created_by": "Nouran",
           "created_at": "2026-12-07T15:48:33.623Z",
-          "updated_at": "2026-12-11T12:54:47.472Z",
-          "updated_by": "Seif",
+          "updated_at": "2026-12-12T20:25:03.047Z",
+          "updated_by": "Nouran",
           "revisions": 0,
           "first_progress_at": "2026-12-11T11:26:56.861Z",
           "progress_started_at": "",
@@ -11172,7 +11172,11 @@
           "progress_hours": 1.4640586111111111,
           "review_at": "2026-12-11T12:54:47.472Z",
           "first_review_at": "2026-12-11T12:54:47.472Z",
-          "delivered_on": "2026-12-11"
+          "delivered_on": "2026-12-11",
+          "done_at": "2026-12-12T20:25:03.046Z",
+          "done_on": "2026-12-12",
+          "done_month": "2026-12",
+          "done_by": "Nouran"
         },
         {
           "id": "t-20261212-seif-mxghszzu",
@@ -11260,15 +11264,15 @@
           "title": "Business Communication & Professional Etiquette",
           "notes": "",
           "due": "2026-12-13",
-          "status": "Review",
+          "status": "Done",
           "drive": "https://drive.google.com/drive/folders/1SCQhGFHYIs55JC9WQWU8u3P7KhIeu3Ov",
           "drive_missing": false,
           "assigned_at": "2026-12-07",
           "month": "2026-12",
           "created_by": "Nouran",
           "created_at": "2026-12-07T15:52:57.520Z",
-          "updated_at": "2026-12-11T12:54:46.692Z",
-          "updated_by": "Seif",
+          "updated_at": "2026-12-12T20:25:00.792Z",
+          "updated_by": "Nouran",
           "revisions": 0,
           "first_progress_at": "2026-12-11T11:27:02.760Z",
           "progress_started_at": "",
@@ -11286,7 +11290,11 @@
           "progress_hours": 1.4622033333333333,
           "review_at": "2026-12-11T12:54:46.692Z",
           "first_review_at": "2026-12-11T12:54:46.692Z",
-          "delivered_on": "2026-12-11"
+          "delivered_on": "2026-12-11",
+          "done_at": "2026-12-12T20:25:00.791Z",
+          "done_on": "2026-12-12",
+          "done_month": "2026-12",
+          "done_by": "Nouran"
         }
       ]
     },
@@ -11302,15 +11310,15 @@
           "title": "ادارة المخازن - Warehousing Management",
           "notes": "",
           "due": "2026-12-14",
-          "status": "Review",
+          "status": "Done",
           "drive": "https://drive.google.com/drive/folders/1SCQhGFHYIs55JC9WQWU8u3P7KhIeu3Ov",
           "drive_missing": false,
           "assigned_at": "2026-12-07",
           "month": "2026-12",
           "created_by": "Nouran",
           "created_at": "2026-12-07T15:53:24.672Z",
-          "updated_at": "2026-12-11T12:54:44.360Z",
-          "updated_by": "Seif",
+          "updated_at": "2026-12-12T20:25:06.811Z",
+          "updated_by": "Nouran",
           "revisions": 0,
           "first_progress_at": "2026-12-11T11:27:05.140Z",
           "progress_started_at": "",
@@ -11328,7 +11336,11 @@
           "progress_hours": 1.4608941666666666,
           "review_at": "2026-12-11T12:54:44.359Z",
           "first_review_at": "2026-12-11T12:54:44.359Z",
-          "delivered_on": "2026-12-11"
+          "delivered_on": "2026-12-11",
+          "done_at": "2026-12-12T20:25:06.809Z",
+          "done_on": "2026-12-12",
+          "done_month": "2026-12",
+          "done_by": "Nouran"
         }
       ]
     },
