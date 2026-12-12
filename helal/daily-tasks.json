@@ -839,7 +839,7 @@
       "frozen_at": "2026-12-01T10:54:33.554Z"
     },
     "2026-12": {
-      "updated_at": "2026-12-12T19:11:02.343Z",
+      "updated_at": "2026-12-12T20:24:50.709Z",
       "people": {
         "Amr": {
           "open": 0,
@@ -852,13 +852,13 @@
           "live": 0
         },
         "Seif": {
-          "open": 14,
+          "open": 13,
           "todo": 0,
           "progress": 0,
-          "review": 14,
-          "overdue": 6,
-          "done": 4,
-          "hours": 35.01062805555556,
+          "review": 13,
+          "overdue": 5,
+          "done": 5,
+          "hours": 28.30189638888889,
           "live": 0
         },
         "Moamen": {
@@ -903,9 +903,9 @@
         }
       },
       "time": {
-        "avgTodo": 70100,
-        "avgProgress": 4348,
-        "open": 17
+        "avgTodo": 70174,
+        "avgProgress": 3638,
+        "open": 16
       },
       "hr": {
         "people": {
@@ -10901,15 +10901,15 @@
           "title": "How to Communicate and Negotiate with Buyer",
           "notes": "",
           "due": "2026-12-10",
-          "status": "Review",
+          "status": "Done",
           "drive": "https://drive.google.com/drive/folders/1SCQhGFHYIs55JC9WQWU8u3P7KhIeu3Ov",
           "drive_missing": false,
           "assigned_at": "2026-12-07",
           "month": "2026-12",
           "created_by": "Nouran",
           "created_at": "2026-12-07T15:45:43.592Z",
-          "updated_at": "2026-12-11T12:54:51.393Z",
-          "updated_by": "Seif",
+          "updated_at": "2026-12-12T20:24:50.390Z",
+          "updated_by": "Nouran",
           "revisions": 0,
           "first_progress_at": "2026-12-11T11:26:50.301Z",
           "progress_started_at": "",
@@ -10930,7 +10930,11 @@
           "progress_hours": 1.4669697222222222,
           "review_at": "2026-12-11T12:54:51.392Z",
           "first_review_at": "2026-12-11T12:54:51.392Z",
-          "delivered_on": "2026-12-11"
+          "delivered_on": "2026-12-11",
+          "done_at": "2026-12-12T20:24:50.388Z",
+          "done_on": "2026-12-12",
+          "done_month": "2026-12",
+          "done_by": "Nouran"
         },
         {
           "id": "t-20261210-seif-mxghqbyh",
