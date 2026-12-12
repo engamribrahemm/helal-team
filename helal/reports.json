@@ -3,6 +3,20 @@
   "reset_at": "2026-09-05T14:12:00.000Z",
   "reports": [
     {
+      "id": "r-mxkv795r",
+      "who": "Nouran",
+      "date": "2026-12-12",
+      "finished": "Daily report, Saturday 12 December:\n\n- Followed up with the client in the group.\n- Sent the client the designs and received approval on all of them.\n- Published the second program post on Meta and LinkedIn.\n- Published the third program post on LinkedIn and Meta.\n- The first certificate post was published and then removed because of an edit. It will be re-published as soon as the updated version is ready.\n- Preparing the fourth program post to go out tomorrow.",
+      "unfinished": "",
+      "drive": "",
+      "need_review": false,
+      "place": "Remote",
+      "blockers": [],
+      "finished_tasks": [],
+      "done_task_ids": [],
+      "created_at": "2026-12-12T20:25:57.279Z"
+    },
+    {
       "id": "r-mxi0pjyn",
       "who": "Nouran",
       "date": "2026-12-10",
