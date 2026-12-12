@@ -839,7 +839,7 @@
       "frozen_at": "2026-12-01T10:54:33.554Z"
     },
     "2026-12": {
-      "updated_at": "2026-12-12T20:25:07.613Z",
+      "updated_at": "2026-12-12T20:25:15.956Z",
       "people": {
         "Amr": {
           "open": 0,
@@ -852,13 +852,13 @@
           "live": 0
         },
         "Seif": {
-          "open": 9,
+          "open": 6,
           "todo": 0,
           "progress": 0,
-          "review": 9,
+          "review": 6,
           "overdue": 4,
-          "done": 9,
-          "hours": 16.373609938271603,
+          "done": 12,
+          "hours": 12.645041365740738,
           "live": 0
         },
         "Moamen": {
@@ -904,8 +904,8 @@
       },
       "time": {
         "avgTodo": 70174,
-        "avgProgress": 2218,
-        "open": 12
+        "avgProgress": 1726,
+        "open": 9
       },
       "hr": {
         "people": {
@@ -11356,15 +11356,15 @@
           "title": "HR Business Partner",
           "notes": "",
           "due": "2026-12-15",
-          "status": "Review",
+          "status": "Done",
           "drive": "https://drive.google.com/drive/folders/1SCQhGFHYIs55JC9WQWU8u3P7KhIeu3Ov",
           "drive_missing": false,
           "assigned_at": "2026-12-07",
           "month": "2026-12",
           "created_by": "Nouran",
           "created_at": "2026-12-07T15:54:40.324Z",
-          "updated_at": "2026-12-11T12:54:45.792Z",
-          "updated_by": "Seif",
+          "updated_at": "2026-12-12T20:25:09.499Z",
+          "updated_by": "Nouran",
           "revisions": 0,
           "first_progress_at": "2026-12-11T11:27:07.578Z",
           "progress_started_at": "",
@@ -11382,7 +11382,11 @@
           "progress_hours": 1.460615,
           "review_at": "2026-12-11T12:54:45.792Z",
           "first_review_at": "2026-12-11T12:54:45.792Z",
-          "delivered_on": "2026-12-11"
+          "delivered_on": "2026-12-11",
+          "done_at": "2026-12-12T20:25:09.498Z",
+          "done_on": "2026-12-12",
+          "done_month": "2026-12",
+          "done_by": "Nouran"
         }
       ]
     },
@@ -11398,15 +11402,15 @@
           "title": "Learning Needs Analysis & Performance Improvement",
           "notes": "",
           "due": "2026-12-16",
-          "status": "Review",
+          "status": "Done",
           "drive": "https://drive.google.com/drive/folders/1SCQhGFHYIs55JC9WQWU8u3P7KhIeu3Ov",
           "drive_missing": false,
           "assigned_at": "2026-12-07",
           "month": "2026-12",
           "created_by": "Nouran",
           "created_at": "2026-12-07T15:55:00.292Z",
-          "updated_at": "2026-12-11T12:54:43.554Z",
-          "updated_by": "Seif",
+          "updated_at": "2026-12-12T20:25:11.653Z",
+          "updated_by": "Nouran",
           "revisions": 0,
           "first_progress_at": "2026-12-11T11:27:10.106Z",
           "progress_started_at": "",
@@ -11424,7 +11428,11 @@
           "progress_hours": 1.459291111111111,
           "review_at": "2026-12-11T12:54:43.554Z",
           "first_review_at": "2026-12-11T12:54:43.554Z",
-          "delivered_on": "2026-12-11"
+          "delivered_on": "2026-12-11",
+          "done_at": "2026-12-12T20:25:11.651Z",
+          "done_on": "2026-12-12",
+          "done_month": "2026-12",
+          "done_by": "Nouran"
         }
       ]
     },
@@ -11440,15 +11448,15 @@
           "title": "Professional Business Management & Planning",
           "notes": "",
           "due": "2026-12-17",
-          "status": "Review",
+          "status": "Done",
           "drive": "https://drive.google.com/drive/folders/1SCQhGFHYIs55JC9WQWU8u3P7KhIeu3Ov",
           "drive_missing": false,
           "assigned_at": "2026-12-07",
           "month": "2026-12",
           "created_by": "Nouran",
           "created_at": "2026-12-07T15:55:29.530Z",
-          "updated_at": "2026-12-11T12:54:42.336Z",
-          "updated_by": "Seif",
+          "updated_at": "2026-12-12T20:25:15.030Z",
+          "updated_by": "Nouran",
           "revisions": 0,
           "first_progress_at": "2026-12-11T11:27:13.172Z",
           "progress_started_at": "",
@@ -11466,7 +11474,11 @@
           "progress_hours": 1.4581008333333334,
           "review_at": "2026-12-11T12:54:42.335Z",
           "first_review_at": "2026-12-11T12:54:42.335Z",
-          "delivered_on": "2026-12-11"
+          "delivered_on": "2026-12-11",
+          "done_at": "2026-12-12T20:25:15.029Z",
+          "done_on": "2026-12-12",
+          "done_month": "2026-12",
+          "done_by": "Nouran"
         }
       ]
     }
