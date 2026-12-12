@@ -839,7 +839,7 @@
       "frozen_at": "2026-12-01T10:54:33.554Z"
     },
     "2026-12": {
-      "updated_at": "2026-12-12T14:07:14.804Z",
+      "updated_at": "2026-12-12T14:07:17.403Z",
       "people": {
         "Amr": {
           "open": 0,
@@ -853,8 +853,8 @@
         },
         "Seif": {
           "open": 15,
-          "todo": 4,
-          "progress": 1,
+          "todo": 2,
+          "progress": 3,
           "review": 10,
           "overdue": 7,
           "done": 3,
@@ -903,7 +903,7 @@
         }
       },
       "time": {
-        "avgTodo": 32877,
+        "avgTodo": 44418,
         "avgProgress": 5414,
         "open": 18
       },
@@ -11055,18 +11055,20 @@
           "title": "شهادة ال Professional English",
           "notes": "",
           "due": "2026-12-11",
-          "status": "To do",
+          "status": "In progress",
           "drive": "https://drive.google.com/drive/folders/1SCQhGFHYIs55JC9WQWU8u3P7KhIeu3Ov",
           "drive_missing": false,
           "assigned_at": "2026-12-09",
           "month": "2026-12",
           "created_by": "Nouran",
           "created_at": "2026-12-09T18:59:22.757Z",
-          "updated_at": "2026-12-09T18:59:22.758Z",
-          "updated_by": "Nouran",
+          "updated_at": "2026-12-12T14:07:15.694Z",
+          "updated_by": "Seif",
           "revisions": 0,
-          "first_progress_at": "",
-          "progress_started_at": ""
+          "first_progress_at": "2026-12-12T14:07:15.694Z",
+          "progress_started_at": "2026-12-12T14:07:15.694Z",
+          "time_log": [],
+          "start_on": "2026-12-12"
         }
       ]
     },
@@ -11118,18 +11120,20 @@
           "title": "شهادة ال Master  عربي",
           "notes": "",
           "due": "2026-12-12",
-          "status": "To do",
+          "status": "In progress",
           "drive": "https://drive.google.com/drive/folders/1SCQhGFHYIs55JC9WQWU8u3P7KhIeu3Ov",
           "drive_missing": false,
           "assigned_at": "2026-12-09",
           "month": "2026-12",
           "created_by": "Nouran",
           "created_at": "2026-12-09T18:59:52.508Z",
-          "updated_at": "2026-12-09T18:59:52.508Z",
-          "updated_by": "Nouran",
+          "updated_at": "2026-12-12T14:07:16.554Z",
+          "updated_by": "Seif",
           "revisions": 0,
-          "first_progress_at": "",
-          "progress_started_at": ""
+          "first_progress_at": "2026-12-12T14:07:16.554Z",
+          "progress_started_at": "2026-12-12T14:07:16.554Z",
+          "time_log": [],
+          "start_on": "2026-12-12"
         },
         {
           "id": "t-20261212-seif-mxghtkqf",
