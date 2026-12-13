@@ -840,7 +840,7 @@
       "frozen_at": "2026-12-01T10:54:33.554Z"
     },
     "2026-12": {
-      "updated_at": "2026-12-12T21:52:37.743Z",
+      "updated_at": "2026-12-13T12:48:42.553Z",
       "people": {
         "Amr": {
           "open": 0,
@@ -853,8 +853,8 @@
           "live": 0
         },
         "Seif": {
-          "open": 2,
-          "todo": 0,
+          "open": 3,
+          "todo": 1,
           "progress": 0,
           "review": 2,
           "overdue": 2,
@@ -904,9 +904,9 @@
         }
       },
       "time": {
-        "avgTodo": 23422,
+        "avgTodo": 21976,
         "avgProgress": 1356,
-        "open": 12
+        "open": 13
       },
       "hr": {
         "people": {
@@ -11379,6 +11379,27 @@
           "done_on": "2026-12-12",
           "done_month": "2026-12",
           "done_by": "Nouran"
+        },
+        {
+          "id": "t-20261214-seif-mxlub2y0",
+          "who": "Seif",
+          "space": "Graphic",
+          "project": "Helal",
+          "title": "Campaign عرض الموشن",
+          "notes": "",
+          "due": "2026-12-14",
+          "status": "To do",
+          "drive": "https://drive.google.com/drive/folders/15HKsA2xyjhiJGh19ty4yWrlhdqSgHVoU?usp=sharing",
+          "drive_missing": false,
+          "assigned_at": "2026-12-13",
+          "month": "2026-12",
+          "created_by": "Nouran",
+          "created_at": "2026-12-13T12:48:42.410Z",
+          "updated_at": "2026-12-13T12:48:42.410Z",
+          "updated_by": "Nouran",
+          "revisions": 0,
+          "first_progress_at": "",
+          "progress_started_at": ""
         }
       ]
     },
