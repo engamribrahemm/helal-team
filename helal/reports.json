@@ -3,6 +3,20 @@
   "reset_at": "2026-09-05T14:12:00.000Z",
   "reports": [
     {
+      "id": "r-mxmauy44",
+      "who": "Nouran",
+      "date": "2026-12-13",
+      "finished": "Daily report, Sunday 13 December:\n\n- Uploaded all MEDC campaign tasks for Seif.\n- Shared all certificate designs in the MEDC group for review.\n- Scheduled the fifth MEDC program post for 14 December.\n- Both IBDL Essential certificate posts are pending Amira's review and have not been scheduled yet.",
+      "unfinished": "",
+      "drive": "",
+      "need_review": false,
+      "place": "Remote",
+      "blockers": [],
+      "finished_tasks": [],
+      "done_task_ids": [],
+      "created_at": "2026-12-13T20:32:03.124Z"
+    },
+    {
       "id": "r-mxkv795r",
       "who": "Nouran",
       "date": "2026-12-12",
