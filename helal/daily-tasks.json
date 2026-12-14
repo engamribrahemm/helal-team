@@ -840,7 +840,7 @@
       "frozen_at": "2026-12-01T10:54:33.554Z"
     },
     "2026-12": {
-      "updated_at": "2026-12-13T15:11:45.822Z",
+      "updated_at": "2026-12-14T20:32:07.577Z",
       "people": {
         "Amr": {
           "open": 0,
@@ -883,11 +883,11 @@
           "live": 0
         },
         "Gehad Helal": {
-          "open": 7,
-          "todo": 7,
+          "open": 8,
+          "todo": 8,
           "progress": 0,
           "review": 0,
-          "overdue": 0,
+          "overdue": 1,
           "done": 1,
           "hours": 222.2976522222222,
           "live": 0
@@ -904,9 +904,9 @@
         }
       },
       "time": {
-        "avgTodo": 14793,
+        "avgTodo": 16553,
         "avgProgress": 1220,
-        "open": 15
+        "open": 16
       },
       "hr": {
         "people": {
@@ -11755,6 +11755,33 @@
           "created_by": "Nouran",
           "created_at": "2026-12-12T21:51:35.608Z",
           "updated_at": "2026-12-12T21:51:35.608Z",
+          "updated_by": "Nouran",
+          "revisions": 0,
+          "first_progress_at": "",
+          "progress_started_at": ""
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "source": "Helal board",
+      "tasks": [
+        {
+          "id": "t-20261224-gehad-helal-mxnqaw3c",
+          "who": "Gehad Helal",
+          "space": "Social",
+          "project": "Helal",
+          "title": "Calendar January",
+          "notes": "",
+          "due": "2026-12-24",
+          "status": "To do",
+          "drive": "https://drive.google.com/drive/folders/15HKsA2xyjhiJGh19ty4yWrlhdqSgHVoU?usp=sharing",
+          "drive_missing": false,
+          "assigned_at": "2026-12-14",
+          "month": "2026-12",
+          "created_by": "Nouran",
+          "created_at": "2026-12-14T20:32:07.418Z",
+          "updated_at": "2026-12-14T20:32:07.418Z",
           "updated_by": "Nouran",
           "revisions": 0,
           "first_progress_at": "",
