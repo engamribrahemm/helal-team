@@ -840,7 +840,7 @@
       "frozen_at": "2026-12-01T10:54:33.554Z"
     },
     "2026-12": {
-      "updated_at": "2026-12-14T20:32:07.577Z",
+      "updated_at": "2026-12-14T20:32:28.967Z",
       "people": {
         "Amr": {
           "open": 0,
@@ -883,12 +883,12 @@
           "live": 0
         },
         "Gehad Helal": {
-          "open": 8,
-          "todo": 8,
+          "open": 7,
+          "todo": 7,
           "progress": 0,
           "review": 0,
-          "overdue": 1,
-          "done": 1,
+          "overdue": 0,
+          "done": 2,
           "hours": 222.2976522222222,
           "live": 0
         },
@@ -904,9 +904,9 @@
         }
       },
       "time": {
-        "avgTodo": 16553,
+        "avgTodo": 17535,
         "avgProgress": 1220,
-        "open": 16
+        "open": 15
       },
       "hr": {
         "people": {
@@ -938,11 +938,11 @@
             "reviews": 0
           },
           "Gehad Helal": {
-            "delivery": 5,
+            "delivery": 2,
             "quality": 0,
             "revisions": 0,
             "creativity": 0,
-            "total": 5,
+            "total": 2,
             "attitude": 0,
             "reviews": 0
           },
@@ -11329,18 +11329,24 @@
           "title": "project 1",
           "notes": "",
           "due": "2026-12-13",
-          "status": "To do",
+          "status": "Done",
           "drive": "https://drive.google.com/drive/folders/15HKsA2xyjhiJGh19ty4yWrlhdqSgHVoU?usp=sharing",
           "drive_missing": false,
           "assigned_at": "2026-12-12",
           "month": "2026-12",
           "created_by": "Nouran",
           "created_at": "2026-12-12T21:49:27.608Z",
-          "updated_at": "2026-12-12T21:49:27.608Z",
+          "updated_at": "2026-12-14T20:32:28.818Z",
           "updated_by": "Nouran",
           "revisions": 0,
           "first_progress_at": "",
-          "progress_started_at": ""
+          "progress_started_at": "",
+          "time_log": [],
+          "done_at": "2026-12-14T20:32:28.816Z",
+          "done_on": "2026-12-14",
+          "done_month": "2026-12",
+          "done_by": "Nouran",
+          "delivered_on": "2026-12-14"
         }
       ]
     },
