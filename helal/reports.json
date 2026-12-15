@@ -3,6 +3,20 @@
   "reset_at": "2026-09-05T14:12:00.000Z",
   "reports": [
     {
+      "id": "r-mxp5ez6t",
+      "who": "Nouran",
+      "date": "2026-12-15",
+      "finished": "Helal Daily Report — 15 December 2026\n\nTasks\n- Published content on the Helal page.\n- Confirmed Gihad's LinkedIn post went live.\n- Briefed Seif on the MEDC client's edits to the upcoming designs.\n- MEDC: followed up with Amira on the review and received her reply.\n- MEDC: scheduled the Professional certificate posts in Arabic and English, and the two posts for program six.\n- MEDC: scheduled the third certificate posts in Arabic and English.\n- MEDC: scheduled the two posts for program seven.",
+      "unfinished": "",
+      "drive": "",
+      "need_review": false,
+      "place": "Remote",
+      "blockers": [],
+      "finished_tasks": [],
+      "done_task_ids": [],
+      "created_at": "2026-12-15T20:22:58.469Z"
+    },
+    {
       "id": "r-mxnqivwv",
       "who": "Nouran",
       "date": "2026-12-14",
