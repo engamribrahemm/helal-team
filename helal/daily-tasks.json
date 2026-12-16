@@ -840,7 +840,7 @@
       "frozen_at": "2026-12-01T10:54:33.554Z"
     },
     "2026-12": {
-      "updated_at": "2026-12-16T15:20:57.603Z",
+      "updated_at": "2026-12-16T15:21:21.546Z",
       "people": {
         "Amr": {
           "open": 0,
@@ -883,13 +883,13 @@
           "live": 0
         },
         "Gehad Helal": {
-          "open": 7,
+          "open": 6,
           "todo": 6,
-          "progress": 1,
+          "progress": 0,
           "review": 0,
           "overdue": 1,
-          "done": 2,
-          "hours": 222.2976522222222,
+          "done": 3,
+          "hours": 111.15215208333333,
           "live": 0
         },
         "Nouran": {
@@ -906,7 +906,7 @@
       "time": {
         "avgTodo": 20104,
         "avgProgress": 1220,
-        "open": 15
+        "open": 14
       },
       "hr": {
         "people": {
@@ -938,11 +938,11 @@
             "reviews": 0
           },
           "Gehad Helal": {
-            "delivery": 2,
+            "delivery": 3,
             "quality": 0,
             "revisions": 0,
             "creativity": 0,
-            "total": 2,
+            "total": 3,
             "attitude": 0,
             "reviews": 0
           },
@@ -11780,20 +11780,35 @@
           "title": "Calendar January",
           "notes": "",
           "due": "2026-12-24",
-          "status": "In progress",
+          "status": "Done",
           "drive": "https://drive.google.com/drive/folders/15HKsA2xyjhiJGh19ty4yWrlhdqSgHVoU?usp=sharing",
           "drive_missing": false,
           "assigned_at": "2026-12-14",
           "month": "2026-12",
           "created_by": "Nouran",
           "created_at": "2026-12-14T20:32:07.418Z",
-          "updated_at": "2026-12-16T15:20:57.483Z",
+          "updated_at": "2026-12-16T15:21:21.431Z",
           "updated_by": "Gehad Helal",
           "revisions": 0,
           "first_progress_at": "2026-12-16T15:20:57.483Z",
-          "progress_started_at": "2026-12-16T15:20:57.483Z",
-          "time_log": [],
-          "start_on": "2026-12-16"
+          "progress_started_at": "",
+          "time_log": [
+            {
+              "from": "In progress",
+              "to": "Done",
+              "started_at": "2026-12-16T15:20:57.483Z",
+              "ended_at": "2026-12-16T15:21:21.430Z",
+              "hours": 0.006651944444444445,
+              "by": "Gehad Helal"
+            }
+          ],
+          "start_on": "2026-12-16",
+          "progress_hours": 0.006651944444444445,
+          "done_at": "2026-12-16T15:21:21.430Z",
+          "done_on": "2026-12-16",
+          "done_month": "2026-12",
+          "done_by": "Gehad Helal",
+          "delivered_on": "2026-12-16"
         }
       ]
     },
