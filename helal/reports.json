@@ -3,6 +3,20 @@
   "reset_at": "2026-09-05T14:12:00.000Z",
   "reports": [
     {
+      "id": "r-mxqkvopm",
+      "who": "Nouran",
+      "date": "2026-12-16",
+      "finished": "Tasks — 16 December 2026\n\n- Published two MEDC posts for Program 7 (HR Business Partner), in Arabic and English.\n- Published two MEDC posts for the third IBDL certificate, in Arabic and English.\n- Scheduled two MEDC posts for Program 8 (Learning Needs Analysis & Performance Improvement) for 17 December, in Arabic and English.\n- Followed up with Mayar on the Ahmed El Dalil client.\n- Followed up on with mayar on the blushed clint",
+      "unfinished": "",
+      "drive": "",
+      "need_review": false,
+      "place": "Remote",
+      "blockers": [],
+      "finished_tasks": [],
+      "done_task_ids": [],
+      "created_at": "2026-12-16T20:23:38.458Z"
+    },
+    {
       "id": "r-mxqa3u8j",
       "who": "Gehad Helal",
       "date": "2026-12-16",
