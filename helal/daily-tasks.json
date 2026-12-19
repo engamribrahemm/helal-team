@@ -840,7 +840,7 @@
       "frozen_at": "2026-12-01T10:54:33.554Z"
     },
     "2026-12": {
-      "updated_at": "2026-12-19T16:40:43.482Z",
+      "updated_at": "2026-12-19T16:40:50.201Z",
       "people": {
         "Amr": {
           "open": 0,
@@ -884,9 +884,9 @@
         },
         "Gehad Helal": {
           "open": 7,
-          "todo": 5,
+          "todo": 4,
           "progress": 1,
-          "review": 1,
+          "review": 2,
           "overdue": 2,
           "done": 2,
           "hours": 147.80715944444444,
@@ -904,7 +904,7 @@
         }
       },
       "time": {
-        "avgTodo": 25637,
+        "avgTodo": 26960,
         "avgProgress": 1379,
         "open": 15
       },
@@ -11652,18 +11652,25 @@
           "title": "Project 3",
           "notes": "",
           "due": "2026-12-17",
-          "status": "To do",
+          "status": "Review",
           "drive": "https://drive.google.com/drive/folders/15HKsA2xyjhiJGh19ty4yWrlhdqSgHVoU?usp=sharing",
           "drive_missing": false,
           "assigned_at": "2026-12-12",
           "month": "2026-12",
           "created_by": "Nouran",
           "created_at": "2026-12-12T21:50:13.449Z",
-          "updated_at": "2026-12-12T21:50:13.449Z",
-          "updated_by": "Nouran",
+          "updated_at": "2026-12-19T16:40:50.072Z",
+          "updated_by": "Gehad Helal",
           "revisions": 0,
           "first_progress_at": "",
-          "progress_started_at": ""
+          "progress_started_at": "",
+          "delay_reason": "Other",
+          "delay_notified": false,
+          "delay_days": 2,
+          "time_log": [],
+          "review_at": "2026-12-19T16:40:50.072Z",
+          "first_review_at": "2026-12-19T16:40:50.072Z",
+          "delivered_on": "2026-12-19"
         }
       ]
     },
