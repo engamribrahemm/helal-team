@@ -840,7 +840,7 @@
       "frozen_at": "2026-12-01T10:54:33.554Z"
     },
     "2026-12": {
-      "updated_at": "2026-12-16T15:21:33.273Z",
+      "updated_at": "2026-12-19T16:40:43.482Z",
       "people": {
         "Amr": {
           "open": 0,
@@ -857,7 +857,7 @@
           "todo": 5,
           "progress": 0,
           "review": 0,
-          "overdue": 3,
+          "overdue": 5,
           "done": 18,
           "hours": 9.10948435185185,
           "live": 0
@@ -884,13 +884,13 @@
         },
         "Gehad Helal": {
           "open": 7,
-          "todo": 6,
+          "todo": 5,
           "progress": 1,
-          "review": 0,
-          "overdue": 1,
+          "review": 1,
+          "overdue": 2,
           "done": 2,
-          "hours": 222.2976522222222,
-          "live": 0
+          "hours": 147.80715944444444,
+          "live": 73.31666666666666
         },
         "Nouran": {
           "open": 0,
@@ -904,8 +904,8 @@
         }
       },
       "time": {
-        "avgTodo": 20105,
-        "avgProgress": 1220,
+        "avgTodo": 25637,
+        "avgProgress": 1379,
         "open": 15
       },
       "hr": {
@@ -938,11 +938,11 @@
             "reviews": 0
           },
           "Gehad Helal": {
-            "delivery": 2,
+            "delivery": 1,
             "quality": 0,
             "revisions": 0,
             "creativity": 0,
-            "total": 2,
+            "total": 1,
             "attitude": 0,
             "reviews": 0
           },
@@ -11469,18 +11469,25 @@
           "title": "Project 2",
           "notes": "",
           "due": "2026-12-15",
-          "status": "To do",
+          "status": "Review",
           "drive": "https://drive.google.com/drive/folders/15HKsA2xyjhiJGh19ty4yWrlhdqSgHVoU?usp=sharing",
           "drive_missing": false,
           "assigned_at": "2026-12-12",
           "month": "2026-12",
           "created_by": "Nouran",
           "created_at": "2026-12-12T21:49:49.958Z",
-          "updated_at": "2026-12-12T21:49:49.959Z",
-          "updated_by": "Nouran",
+          "updated_at": "2026-12-19T16:40:43.351Z",
+          "updated_by": "Gehad Helal",
           "revisions": 0,
           "first_progress_at": "",
-          "progress_started_at": ""
+          "progress_started_at": "",
+          "delay_reason": "Other",
+          "delay_notified": false,
+          "delay_days": 4,
+          "time_log": [],
+          "review_at": "2026-12-19T16:40:43.350Z",
+          "first_review_at": "2026-12-19T16:40:43.350Z",
+          "delivered_on": "2026-12-19"
         },
         {
           "id": "t-20261215-seif-mxluca2i",
