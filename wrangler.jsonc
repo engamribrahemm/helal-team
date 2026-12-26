@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "helal-board",
+  "main": "server/index.js",
+  "compatibility_date": "2026-12-01",
+  // Only web/ is ever served. The data in helal/ is not in it.
+  "assets": { "directory": "./web", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "durable_objects": { "bindings": [{ "name": "BOARD", "class_name": "Board" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Board"] }],
+  "vars": { "GITHUB_REPO": "engamribrahemm/helal-team", "GITHUB_BRANCH": "main" },
+  // Secrets, added in the Cloudflare dashboard and never in this file: GITHUB_TOKEN, SETUP_CODE
+  "observability": { "enabled": true }
+}

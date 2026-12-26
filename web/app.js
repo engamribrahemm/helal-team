@@ -19,35 +19,15 @@ const BLOCKER_TAGS = [
   "Other",
 ];
 const CAIRO = "Africa/Cairo";
-const LS_SESSION = "helal.session.v3";
-const LS_BOARD_KEY = "helal.ghToken";
-const BOARD_KEY_URL =
-  "https://github.com/settings/personal-access-tokens/new?name=Helal+board&description=Saves+the+Helal+board&target_name=engamribrahemm&expires_in=90&contents=write";
+// Work that did not reach the server yet.
+const LS_UNSAVED = "helal.unsaved.v1";
 const LS_THEME = "helal.theme";
-const LS_TASKS = "helal.tasksCache.v6";
-const LS_REPORTS = "helal.reportsCache.v5";
-const LS_HR = "helal.hrCache.v5";
 const LS_REPORT_DRAFT = "helal.reportDraft";
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const ATTEND_WEEK = ["Fri", "Sat", "Sun", "Mon", "Tue", "Wed", "Thu"];
 const ATTEND_MODES = ["Office", "Home", "Off"];
-const LS_ATTEND = "helal.attendCache.v5";
-const LS_SHAS = "helal.fileShas";
 const LS_SEEN_TASKS = "helal.seenTasks.v1";
 const BOARD_RESET = "2026-09-05T14:12:00.000Z";
-const BLOCKED_TASK_IDS = ["t-20260906-seif-mtokld6v"];
-const OLD_CACHE_KEYS = [
-  "helal.tasksCache",
-  "helal.reportsCache",
-  "helal.hrCache",
-  "helal.attendCache",
-  "helal.attendCache.v3",
-  "helal.tasksCache.v4",
-  "helal.reportsCache.v4",
-  "helal.hrCache.v4",
-  "helal.attendCache.v4",
-  "helal.tasksCache.v5",
-];
 const DELAY_REASONS = [
   "Unclear brief",
   "Waiting on information",
@@ -78,7 +58,9 @@ const RESPONSE_LEVELS = ["Reliable", "Needs follow-up"];
 const WORK_TYPES = ["Full-time", "Part-time"];
 const WORK_MODES = ["Remote", "Office", "Hybrid"];
 const TEAM_HOMES = ["social", "design", "video", "hr"];
-const SOCIAL_NAMES = ["Mariam", "Judi", "Gehad Helal", "Nouran"];
+// Set by the server at sign-in. Edit them in server/rules.js.
+let SOCIAL_NAMES = [];
+let EDIT_ANY_NAMES = [];
 /** Part-time models: days/week × hours/day (both = 24h/week). */
 const PART_TIME_MODELS = {
   "3x8": { id: "3x8", label: "3 days · 8 hours", days_per_week: 3, hours_per_day: 8, days: "Sun–Tue", hours: "10:00–18:00" },
@@ -184,14 +166,12 @@ const state = {
   who: "",
   dateFilter: "all",
   team: null,
-  auth: null,
   drive: null,
   projects: null,
   tasksFile: null,
   reportsFile: null,
   hrFile: null,
   attendFile: null,
-  githubCfg: null,
   attendWeek: "",
   attendChange: null,
   hrTab: "scores",
@@ -209,11 +189,9 @@ const state = {
   saveError: "",
   saveNote: "",
   loginError: "",
-  connectError: "",
-  shas: {},
-  headSha: "",
-  taskCommitSha: "",
-  session: readSession(),
+  session: null,
+  needsSetup: false,
+  keyDaysLeft: null,
   openTaskId: null,
   creating: false,
   createStatus: "To do",
@@ -234,8 +212,8 @@ const state = {
   doneHistoryOpen: false,
   appsOpen: false,
   reportEditing: false,
-  saveAttempt: 0,
-  lastSaveJob: null,
+  pendingSaves: {},
+  readError: "",
   helpOpen: true,
   helpMessages: [],
   modalGuardUntil: 0,
@@ -244,15 +222,6 @@ const state = {
 let cardDidDrag = false;
 let dragTaskId = "";
 let lastCairoDay = "";
-let lastBoardSig = "";
-
-function readSession() {
-  try {
-    const raw = JSON.parse(localStorage.getItem(LS_SESSION) || "null");
-    if (raw?.who && (raw.role === "admin" || raw.role === "member")) return raw;
-  } catch (_) {}
-  return null;
-}
 
 function readTheme() {
   try {
@@ -369,94 +338,6 @@ function cairoTime() {
   }).format(new Date());
 }
 
-function repoInfo() {
-  const cfg = state.githubCfg || {};
-  return {
-    owner: cfg.owner || "engamribrahemm",
-    repo: cfg.repo || "helal-team",
-    branch: cfg.branch || "main",
-  };
-}
-
-// helal/github.json is public. A key must never be written to it or read from it.
-function publicBoardCfg(cfg) {
-  const next = { ...(cfg || {}) };
-  delete next.write_token;
-  delete next.write_prefix;
-  delete next.write_key;
-  return next;
-}
-
-// The key lives only in this browser. Old ghp_ keys were public, so they are ignored.
-function writeToken() {
-  try {
-    const stored = localStorage.getItem(LS_BOARD_KEY) || "";
-    if (isBoardKey(stored)) return stored;
-    if (stored) localStorage.removeItem(LS_BOARD_KEY);
-  } catch (_) {}
-  return "";
-}
-
-function forgetBoardKey() {
-  try { localStorage.removeItem(LS_BOARD_KEY); } catch (_) {}
-}
-
-function isBoardKey(token) {
-  return /^github_pat_[A-Za-z0-9_]{20,}$/.test(String(token || "").trim());
-}
-
-// Creates an unreferenced blob: proves the key can write to this repo without changing any file.
-async function checkBoardKey(token) {
-  const { owner, repo } = repoInfo();
-  let res;
-  try {
-    res = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/blobs`, {
-      method: "POST",
-      headers: {
-        Accept: "application/vnd.github+json",
-        Authorization: `Bearer ${token}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ content: "helal board key check", encoding: "utf-8" }),
-    });
-  } catch (err) {
-    throw new Error(fetchErrorMessage(err));
-  }
-  if (res.ok) return;
-  if (res.status === 401) throw new Error("GitHub rejected that key. It is wrong, expired, or deleted.");
-  if (res.status === 403 || res.status === 404) {
-    throw new Error(`That key cannot save to ${repo}. It needs access to ${repo} with Contents: Read and write.`);
-  }
-  throw new Error(`GitHub could not check that key (${res.status}). Try again.`);
-}
-
-async function connectDatabase(token) {
-  const clean = String(token || "").trim();
-  if (!isBoardKey(clean)) {
-    state.connectError = "Paste the GitHub key that starts with github_pat_. Not the Helal password, and not an old ghp_ key.";
-    render();
-    return;
-  }
-  state.connectError = "";
-  try {
-    await checkBoardKey(clean);
-    try {
-      localStorage.setItem(LS_BOARD_KEY, clean);
-    } catch (_) {
-      throw new Error("This browser blocks storage, so it cannot keep the key. Turn off private mode and try again.");
-    }
-    state.saveState = "saved";
-    state.saveError = "";
-    state.saveNote = "Connected. This browser can save to the board.";
-    render();
-    if (state.lastSaveJob) retryLastSave();
-    else pullRemoteBoard();
-  } catch (err) {
-    state.connectError = err.message;
-    render();
-  }
-}
-
 function allPeople() {
   if (!state.team) return [];
   return [state.team.owner, ...(state.team.people || [])].filter(Boolean);
@@ -464,43 +345,6 @@ function allPeople() {
 
 function people() {
   return allPeople().filter((p) => p.active !== false);
-}
-
-function pinHashFor(name) {
-  return state.auth?.users?.[name]?.pin_hash || "";
-}
-
-async function hashPin(name, pin) {
-  const secret = String(pin || "");
-  if (!secret || !window.crypto?.subtle) return "";
-  const enc = new TextEncoder();
-  const key = await crypto.subtle.importKey("raw", enc.encode(secret), "PBKDF2", false, ["deriveBits"]);
-  const bits = await crypto.subtle.deriveBits(
-    {
-      name: "PBKDF2",
-      salt: enc.encode(`helal-v1:${String(name || "").trim().toLowerCase()}`),
-      iterations: 120000,
-      hash: "SHA-256",
-    },
-    key,
-    256
-  );
-  return [...new Uint8Array(bits)].map((b) => b.toString(16).padStart(2, "0")).join("");
-}
-
-async function pinMatches(name, pin) {
-  const expected = pinHashFor(name);
-  if (!expected || !pin) return false;
-  const got = await hashPin(name, pin);
-  return !!got && got === expected;
-}
-
-function rememberIssuedPin(name, password) {
-  state.issuedPins = { ...(state.issuedPins || {}), [name]: password };
-}
-
-function accessFor(name) {
-  return people().find((p) => p.name === name)?.access === "admin" ? "admin" : "member";
 }
 
 function isAdmin() {
@@ -545,16 +389,6 @@ function workloadRoster() {
   if (isAdmin() || isSocial()) return people();
   if (isLead()) return boardPeople();
   return people().filter((p) => samePerson(p.name, state.who));
-}
-
-function syncSessionRole() {
-  if (!state.session?.who) return;
-  const role = accessFor(state.session.who);
-  if (state.session.role === role) return;
-  state.session = { ...state.session, role };
-  try {
-    localStorage.setItem(LS_SESSION, JSON.stringify(state.session));
-  } catch (_) {}
 }
 
 function canSeeTask(task) {
@@ -812,7 +646,7 @@ function boardCockpit() {
 }
 
 function canEditAnyTask() {
-  return samePerson("Nouran", state.who);
+  return EDIT_ANY_NAMES.some((name) => samePerson(name, state.who));
 }
 
 function canEditDetails(task) {
@@ -840,7 +674,7 @@ function removeTask(taskId) {
   }
   if (state.openTaskId === taskId) state.openTaskId = null;
   if (state.evalTaskId === taskId) state.evalTaskId = null;
-  cacheBoard();
+  keepUnsaved();
   render();
   saveTasks(`board: ${state.who} removed ${taskId}`);
 }
@@ -1115,18 +949,6 @@ function doneCard(task, { checked } = {}) {
   ]);
 }
 
-function taskStamp(task) {
-  return Date.parse(task.updated_at || task.done_at || task.created_at || 0) || 0;
-}
-
-function pickTask(a, b) {
-  const sa = taskStamp(a);
-  const sb = taskStamp(b);
-  if (sb !== sa) return sb > sa ? b : a;
-  const rank = { "To do": 1, "In progress": 2, Review: 3, Revisions: 4, Done: 5 };
-  return (rank[b.status] || 0) >= (rank[a.status] || 0) ? b : a;
-}
-
 function fileReset(file) {
   return Date.parse(file?.reset_at || 0) || 0;
 }
@@ -1139,66 +961,10 @@ function effectiveReset(remote, local) {
   return Math.max(fileReset(remote), fileReset(local), boardResetAt());
 }
 
-function rowTime(row) {
-  return Date.parse(row?.updated_at || row?.created_at || row?.saved_at || row?.done_at || 0) || 0;
-}
-
 function keptAfterReset(row, resetAt) {
   if (!row) return false;
   if (!resetAt) return true;
   return rowTime(row) >= resetAt;
-}
-
-function dropStaleCaches() {
-  for (const key of OLD_CACHE_KEYS) {
-    try { localStorage.removeItem(key); } catch (_) {}
-  }
-}
-
-function removedTaskIds(remote, local) {
-  return new Set([
-    ...BLOCKED_TASK_IDS,
-    ...(remote?.removed_ids || []),
-    ...(local?.removed_ids || []),
-    ...(state.tasksFile?.removed_ids || []),
-  ]);
-}
-
-function mergeTaskFiles(remote, local) {
-  const resetAt = effectiveReset(remote, local);
-  const resetIso = new Date(resetAt).toISOString();
-  const blocked = removedTaskIds(remote, local);
-  const byId = new Map();
-  for (const file of [remote, local]) {
-    for (const day of file?.days || []) {
-      for (const task of day.tasks || []) {
-        if (!task?.id || blocked.has(task.id)) continue;
-        if (!keptAfterReset(task, resetAt)) continue;
-        const next = { ...task, _day: day.date };
-        const prev = byId.get(task.id);
-        byId.set(task.id, prev ? pickTask(prev, next) : next);
-      }
-    }
-  }
-  const daysMap = new Map();
-  for (const task of byId.values()) {
-    const date = task._day || task.due || today();
-    if (!daysMap.has(date)) daysMap.set(date, []);
-    const copy = { ...task };
-    delete copy._day;
-    daysMap.get(date).push(copy);
-  }
-  return {
-    status: local?.status || remote?.status || "ready",
-    note: remote?.note || local?.note || "",
-    reset_at: resetIso,
-    removed_ids: [...blocked],
-    statuses: STATUSES,
-    months: mergeMonthArchives(remote?.months, local?.months, state.tasksFile?.months),
-    days: [...daysMap.entries()]
-      .sort((x, y) => x[0].localeCompare(y[0]))
-      .map(([date, tasks]) => ({ date, source: "Helal board", tasks })),
-  };
 }
 
 function cairoDate(iso) {
@@ -1276,81 +1042,6 @@ function shiftFriday(friday, weeks) {
 
 function canEditAttendWeek(friday) {
   return friday >= fridayStart(today());
-}
-
-function pickAttendPerson(remoteRow, localRow, name) {
-  if (!remoteRow) return localRow;
-  if (!localRow) return remoteRow;
-  const me = state.who || state.session?.who;
-  const rt = Date.parse(remoteRow.updated_at || 0);
-  const lt = Date.parse(localRow.updated_at || 0);
-  if (name === me && !localRow.saved && !remoteRow.saved) return lt >= rt ? localRow : remoteRow;
-  if (remoteRow.saved && !localRow.saved) return remoteRow;
-  if (localRow.saved && !remoteRow.saved) return localRow;
-  return lt > rt ? localRow : remoteRow;
-}
-
-function canKeepLocalAttendRow(name, row) {
-  const me = state.who || state.session?.who;
-  if (!name || !row) return false;
-  if (row.saved) return true;
-  if (samePerson(name, me)) return true;
-  return isAdmin() && samePerson(row.updated_by, me);
-}
-
-function mergeAttendance(remote, local) {
-  const resetAt = effectiveReset(remote, local);
-  const resetIso = new Date(resetAt).toISOString();
-  const weeks = {};
-  const keys = new Set([
-    ...Object.keys(remote?.weeks || {}),
-    ...Object.keys(local?.weeks || {}),
-  ]);
-  for (const key of keys) {
-    const people = {};
-    const names = new Set([
-      ...Object.keys(remote?.weeks?.[key]?.people || {}),
-      ...Object.keys(local?.weeks?.[key]?.people || {}),
-    ]);
-    for (const name of names) {
-      const remoteRow = remote?.weeks?.[key]?.people?.[name];
-      const localRow = local?.weeks?.[key]?.people?.[name];
-      const keepRemote = !!(remoteRow && keptAfterReset(remoteRow, resetAt));
-      const keepLocal = !!(localRow && keptAfterReset(localRow, resetAt) && canKeepLocalAttendRow(name, localRow));
-      if (keepRemote && keepLocal) people[name] = pickAttendPerson(remoteRow, localRow, name);
-      else if (keepRemote) people[name] = remoteRow;
-      else if (keepLocal) people[name] = localRow;
-    }
-    if (Object.keys(people).length) weeks[key] = { start: key, people };
-  }
-  return {
-    note: remote?.note || local?.note || emptyAttendance().note,
-    reset_at: resetIso,
-    weeks,
-    requests: mergeById(
-      (remote?.requests || []).filter((row) => keptAfterReset(row, resetAt)),
-      (local?.requests || []).filter((row) => keptAfterReset(row, resetAt))
-    ),
-  };
-}
-
-function attendSignature(file) {
-  const weeks = file?.weeks || {};
-  const stableWeeks = {};
-  for (const key of Object.keys(weeks).sort()) {
-    const people = weeks[key]?.people || {};
-    const row = {};
-    for (const name of Object.keys(people).sort()) {
-      const p = people[name] || {};
-      row[name] = `${p.updated_at || ""}:${p.saved ? 1 : 0}:${JSON.stringify(p.days || {})}`;
-    }
-    stableWeeks[key] = row;
-  }
-  const reqs = (file?.requests || [])
-    .map((r) => `${r.id}:${r.status || ""}:${r.updated_at || r.created_at || ""}`)
-    .sort()
-    .join("|");
-  return `${JSON.stringify(stableWeeks)}#${reqs}`;
 }
 
 function ensureAttendance() {
@@ -1435,7 +1126,7 @@ function lockMyAttendance(friday) {
   state.attendFile = file;
   state.saveError = "";
   state.saveState = "saving";
-  cacheBoard();
+  keepUnsaved();
   saveAttendance(`attend: ${state.who} locked ${friday}`);
 }
 
@@ -1721,178 +1412,268 @@ function clearReportDraft() {
   } catch (_) {}
 }
 
-function reportsSignature(file) {
-  return (file?.reports || []).map((r) => `${r.id}:${r.created_at || ""}`).sort().join("|");
+/* ---------- Helal server ---------- */
+
+const SLOTS = {
+  team: "team",
+  projects: "projects",
+  drive: "drive",
+  tasks: "tasksFile",
+  reports: "reportsFile",
+  attendance: "attendFile",
+  hr: "hrFile",
+};
+const ROW_FILES = ["tasks", "reports", "attendance"];
+const versions = {};
+const serverRows = { tasks: new Map(), reports: new Map(), attendance: new Map() };
+let saveCount = 0;
+
+async function api(path, body) {
+  let res;
+  try {
+    res = await fetch(`/api/${path}`, {
+      cache: "no-store",
+      signal: AbortSignal.timeout(45000),
+      ...(body && { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }),
+    });
+  } catch (_) {
+    throw new Error("Could not reach the Helal server. Check your internet, then try again.");
+  }
+  const json = await res.json().catch(() => ({}));
+  if (res.ok) return json;
+  throw Object.assign(new Error(json.message || `The Helal server answered ${res.status}. Try again.`), { status: res.status, body: json });
 }
 
-function mergeReports(remote, local) {
-  const resetAt = effectiveReset(remote, local);
-  const resetIso = new Date(resetAt).toISOString();
-  const usable = (file) => (file?.reports || []).filter((row) => keptAfterReset(row, resetAt));
-  const byId = new Map();
-  for (const report of [...usable(remote), ...usable(local)]) {
-    const prev = byId.get(report.id);
-    if (!prev || Date.parse(report.created_at || 0) >= Date.parse(prev.created_at || 0)) {
-      byId.set(report.id, report);
+// The password itself never leaves this browser. The server only gets this slow hash of it.
+async function passwordProof(id, password) {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits(
+    { name: "PBKDF2", salt: enc.encode(`helal-v2:${id}`), iterations: 300000, hash: "SHA-256" },
+    key,
+    256
+  );
+  return [...new Uint8Array(bits)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+const rowTexts = (rows) => new Map([...rows].map(([key, row]) => [key, JSON.stringify(row)]));
+const localRows = (file) => HelalRows[file].read(state[SLOTS[file]]);
+const rowTime = (row) => Date.parse(row?.updated_at || row?.created_at || row?.saved_at || row?.done_at || 0) || 0;
+
+function changedFields(before, row) {
+  const set = {};
+  for (const [field, value] of Object.entries(row)) {
+    if (JSON.stringify(value) !== JSON.stringify(before[field])) set[field] = value;
+  }
+  return set;
+}
+
+/** What this browser changed since `known`, as rows the server understands. */
+function changesSince(file, known) {
+  const local = localRows(file);
+  const changes = [];
+  for (const [key, row] of local) {
+    const text = known.get(key);
+    if (text === JSON.stringify(row)) continue;
+    if (!text || !key.startsWith("task/")) {
+      changes.push({ key, set: row });
+      continue;
+    }
+    const before = JSON.parse(text);
+    const set = changedFields(before, row);
+    if (Object.keys(set).length) changes.push({ key, set, base: before.updated_at || "" });
+  }
+  if (file === "attendance") {
+    for (const key of known.keys()) if (!local.has(key)) changes.push({ key, remove: true });
+  }
+  return changes;
+}
+
+// Month totals are recalculated on every save, so they never count as unsaved work.
+const unsavedChanges = (file) => changesSince(file, serverRows[file]).filter((c) => !c.key.startsWith("month/"));
+const hasUnsavedWork = () => Object.keys(state.pendingSaves).length > 0 || ROW_FILES.some((file) => unsavedChanges(file).length);
+
+/** Puts changes that are not on the server yet back on top of what the server sent. */
+function layOver(rows, changes) {
+  for (const { key, set, base, remove } of changes) {
+    if (key.startsWith("month/")) continue;
+    if (remove) {
+      rows.delete(key);
+      continue;
+    }
+    const row = rows.get(key);
+    if (!key.startsWith("task/")) rows.set(key, set);
+    else if (!row) {
+      if (set.title && set.who && !rows.has(key.replace("task/", "removed/"))) rows.set(key, set);
+    } else if (base === undefined || base === (row.updated_at || "") || rowTime(set) > rowTime(row)) {
+      rows.set(key, { ...row, ...set });
     }
   }
-  return {
-    note: remote?.note || local?.note || "",
-    reset_at: resetIso,
-    reports: [...byId.values()].sort(
-      (a, b) => Date.parse(b.created_at || 0) - Date.parse(a.created_at || 0)
-    ),
-  };
 }
 
-function tasksSignature(file) {
-  return (file?.days || [])
-    .flatMap((d) => (d.tasks || []).map((t) =>
-      `${t.id}:${t.status}:${t.updated_at || ""}:${t.who || ""}:${t.delay_reason || ""}:${t.done_at || ""}`
-    ))
-    .sort()
-    .join("|");
-}
-
-function boardDataSignature() {
-  return [
-    tasksSignature(state.tasksFile),
-    attendSignature(state.attendFile),
-    reportsSignature(state.reportsFile),
-  ].join("||");
-}
-
-function flatTasks(file) {
-  return (file?.days || []).flatMap((d) => (d.tasks || []).map((t) => ({ ...t, _day: d.date })));
-}
-
-function mineNewerFile(remote, local) {
-  const resetAt = Math.max(fileReset(remote), boardResetAt());
-  const who = state.who || state.session?.who;
-  if (!who || !local?.days) return null;
-  const remoteById = new Map(flatTasks(remote).map((t) => [t.id, t]));
-  const keep = [];
-  const blocked = removedTaskIds(remote, local);
-  for (const task of flatTasks(local)) {
-    if (!task?.id || blocked.has(task.id)) continue;
-    if (!keptAfterReset(task, resetAt)) continue;
-    if (!samePerson(task.updated_by, who) && !samePerson(task.created_by, who)) continue;
-    const other = remoteById.get(task.id);
-    if (!other || taskStamp(task) > taskStamp(other)) keep.push(task);
+function acceptFile(file, { sha, data }, changes = []) {
+  versions[file] = sha;
+  if (!ROW_FILES.includes(file)) {
+    state[SLOTS[file]] = data;
+    return;
   }
-  if (!keep.length) return null;
-  const days = new Map();
-  for (const task of keep) {
-    const date = task._day || task.due || today();
-    if (!days.has(date)) days.set(date, []);
-    const copy = { ...task };
-    delete copy._day;
-    days.get(date).push(copy);
-  }
-  return {
-    days: [...days.entries()].map(([date, tasks]) => ({ date, source: "Helal board", tasks })),
-    removed_ids: [...blocked],
-  };
+  const rows = HelalRows[file].read(data);
+  serverRows[file] = rowTexts(rows);
+  layOver(rows, changes);
+  state[SLOTS[file]] = HelalRows[file].write(data, rows);
 }
 
-function readCacheFiles() {
+/** Keeps unsaved tasks, reports, and attendance on this device. Salaries and other people's data are never kept here. */
+function keepUnsaved() {
+  if (!state.session) return;
   try {
-    return {
-      tasks: JSON.parse(localStorage.getItem(LS_TASKS) || "null"),
-      reports: JSON.parse(localStorage.getItem(LS_REPORTS) || "null"),
-      hr: JSON.parse(localStorage.getItem(LS_HR) || "null"),
-      attend: JSON.parse(localStorage.getItem(LS_ATTEND) || "null"),
-    };
-  } catch (_) {
-    return { tasks: null, reports: null, hr: null, attend: null };
-  }
-}
-function cacheBoard() {
-  try {
-    if (state.tasksFile) localStorage.setItem(LS_TASKS, JSON.stringify(state.tasksFile));
-    if (state.reportsFile) localStorage.setItem(LS_REPORTS, JSON.stringify(state.reportsFile));
-    if (state.hrFile) localStorage.setItem(LS_HR, JSON.stringify(state.hrFile));
-    if (state.attendFile) localStorage.setItem(LS_ATTEND, JSON.stringify(state.attendFile));
+    const files = {};
+    for (const file of ROW_FILES) {
+      const changes = unsavedChanges(file);
+      if (changes.length) files[file] = changes;
+    }
+    if (Object.keys(files).length) localStorage.setItem(LS_UNSAVED, JSON.stringify({ id: state.session.id, files }));
+    else localStorage.removeItem(LS_UNSAVED);
   } catch (_) {}
 }
 
-function hydrateFromCache() {
+function readUnsaved() {
   try {
-    const tasks = JSON.parse(localStorage.getItem(LS_TASKS) || "null");
-    const reports = JSON.parse(localStorage.getItem(LS_REPORTS) || "null");
-    const hr = JSON.parse(localStorage.getItem(LS_HR) || "null");
-    const attend = JSON.parse(localStorage.getItem(LS_ATTEND) || "null");
-    if (tasks?.days) state.tasksFile = tasks;
-    if (hr?.reviews || hr?.work) state.hrFile = hr;
-    if (reports?.reports) state.reportsFile = reports;
-    if (attend?.weeks) state.attendFile = attend;
+    const kept = JSON.parse(localStorage.getItem(LS_UNSAVED) || "null");
+    if (kept?.id === state.session.id) return kept.files || {};
   } catch (_) {}
+  return {};
 }
 
-function decodeGithubFile(json) {
-  return JSON.parse(decodeURIComponent(escape(atob(json.content.replace(/\n/g, "")))));
-}
-
-function toBase64(str) {
-  return btoa(unescape(encodeURIComponent(str)));
-}
-
-async function fetchLocal(path) {
-  const res = await fetch(path, { cache: "no-store" });
-  if (!res.ok) throw new Error(`Could not read ${path}`);
-  return res.json();
-}
-
-function githubHeaders(extra) {
-  const headers = {
-    Accept: "application/json",
-    ...(extra || {}),
-  };
-  const token = writeToken();
-  if (token) headers.Authorization = `Bearer ${token}`;
-  return headers;
-}
-
-function githubReadHeaders() {
-  return { Accept: "application/json" };
-}
-
-function waitMs(ms) {
-  return new Promise((r) => setTimeout(r, ms));
-}
-
-function saveBackoff(attempt) {
-  return 180 * (attempt + 1) + Math.floor(Math.random() * 120);
-}
-
-function loadShaCache() {
-  try {
-    const row = JSON.parse(localStorage.getItem(LS_SHAS) || "{}");
-    if (row && typeof row === "object") Object.assign(state.shas, row);
-  } catch (_) {}
-}
-
-function persistShaCache() {
-  try {
-    localStorage.setItem(LS_SHAS, JSON.stringify(state.shas || {}));
-  } catch (_) {}
-}
-
-function rememberSha(path, sha) {
-  if (!path || !sha) return;
-  state.shas[path] = sha;
-  persistShaCache();
-}
-
-function fetchErrorMessage(err) {
-  const msg = String(err?.message || err || "");
-  if (/failed to fetch|networkerror|load failed/i.test(msg)) {
-    return "Could not reach GitHub from this browser. Refresh, then try again.";
+/** Reads what changed on the server. Returns true when the screen needs to be drawn again. */
+async function readBoard(first) {
+  const before = saveCount;
+  const res = await api("board", { have: first ? {} : versions });
+  if (saveCount !== before || (!first && (state.saveState === "saving" || uiBusy()))) return false;
+  SOCIAL_NAMES = res.rules.social;
+  EDIT_ANY_NAMES = res.rules.edit_any;
+  state.keyDaysLeft = res.key_days_left;
+  const sameRole = state.session?.role === res.me.role && state.session?.who === res.me.name;
+  state.session = { id: res.me.id, who: res.me.name, role: res.me.role };
+  state.who = res.me.name;
+  const kept = first ? readUnsaved() : {};
+  for (const [file, row] of Object.entries(res.files)) {
+    // A people or HR change that has not saved yet stays until it does.
+    if (!ROW_FILES.includes(file) && state.pendingSaves[file]) continue;
+    acceptFile(file, row, ROW_FILES.includes(file) ? (first ? kept[file] : changesSince(file, serverRows[file])) : []);
   }
-  if (/403|rate limit|busy/i.test(msg)) {
-    return "GitHub is busy. Wait a few seconds, then try again.";
+  return !sameRole || Object.keys(res.files).length > 0;
+}
+
+async function showSignIn(message = "") {
+  Object.assign(state, {
+    session: null, who: "", team: null, projects: null, drive: null, tasksFile: null, reportsFile: null,
+    attendFile: null, hrFile: null, issuedPins: {}, pendingSaves: {}, saveState: "idle", saveError: "",
+    loginError: message, reportEditing: false, helpOpen: true, helpMessages: [],
+    openTaskId: null, creating: false, evalTaskId: null, editPersonName: null, pendingDelay: null, pendingRevision: null, attendChange: null,
+  });
+  for (const file of Object.keys(versions)) delete versions[file];
+  for (const file of ROW_FILES) serverRows[file] = new Map();
+  document.querySelectorAll("body > .modal-bg, body > .drawer, body > .help-root, body > .help-fab").forEach((el) => el.remove());
+  const roster = await api("roster");
+  state.team = { owner: null, people: roster.people };
+  state.needsSetup = roster.needs_setup;
+}
+
+async function loadAll() {
+  try {
+    await readBoard(true);
+  } catch (err) {
+    if (err.status !== 401) throw err;
+    await showSignIn();
+    return;
   }
-  return msg;
+  if (!state.hrFile) state.hrFile = emptyHr();
+  if (!state.attendFile) state.attendFile = emptyAttendance();
+  if (!state.reportsFile) state.reportsFile = emptyReports();
+  state.hrQuarter = state.hrQuarter || currentQuarter();
+  state.hrMonth = state.hrMonth || today().slice(0, 7);
+  state.attendWeek = state.attendWeek || fridayStart(today());
+  state.reportDay = state.reportDay || today();
+  state.calMonth = state.calMonth || today().slice(0, 7);
+  state.dueDraft = state.dueDraft || today();
+  state.dueMonth = state.dueMonth || today().slice(0, 7);
+  state.workMonth = state.workMonth || thisMonth();
+  lastCairoDay = today();
+  state.saveState = "saved";
+  if (!state.saveNote) state.saveNote = "Ready. New work saves for the whole team.";
+  if (unsavedChanges("tasks").length) saveTasks(`board: ${state.who} replay unsaved moves`);
+  if (unsavedChanges("reports").length) saveReports(`report: ${state.who} replay unsaved report`);
+  // Attendance picks are drafts until the week is locked, so only locked weeks and requests are sent again.
+  if (unsavedChanges("attendance").some((c) => c.set?.saved || c.key.startsWith("request/"))) {
+    saveAttendance(`attend: ${state.who} replay unsaved attendance`);
+  }
+  persistClosedMonths();
+}
+
+async function refreshBoard() {
+  try {
+    if (await readBoard(false)) render(true);
+  } catch (err) {
+    await readFailed(err);
+  }
+}
+
+async function readFailed(err) {
+  if (err.status === 401) {
+    keepUnsaved();
+    await showSignIn("Please sign in again. Work that was not saved yet is kept on this device.").catch(() => {});
+    render(true);
+    return;
+  }
+  if (state.saveState === "saving" || uiBusy()) return;
+  state.saveState = "error";
+  state.saveError = err.message;
+  state.readError = err.message;
+  render();
+}
+
+let pullBusy = false;
+
+async function pullRemoteBoard() {
+  if (!state.session || state.saveState === "saving" || pullBusy || uiBusy()) return;
+  pullBusy = true;
+  try {
+    const changed = await readBoard(false);
+    const recovered = state.saveState === "error" && state.saveError === state.readError;
+    if (recovered) state.saveState = "saved";
+    state.readError = "";
+    if ((changed || recovered) && !uiBusy()) render();
+  } catch (err) {
+    if (err.status === 401) await readFailed(err);
+  } finally {
+    pullBusy = false;
+  }
+}
+
+/* ---------- Saving ---------- */
+
+let saveChain = Promise.resolve();
+let savesWaiting = 0;
+
+function enqueueSave(job) {
+  state.saveState = "saving";
+  savesWaiting += 1;
+  const run = saveChain.then(() => {
+    savesWaiting -= 1;
+    return job();
+  });
+  saveChain = run.catch(() => {});
+  return run;
+}
+
+function showSaved(note) {
+  state.saveNote = note;
+  state.saveState = savesWaiting ? "saving" : "saved";
+  if (!savesWaiting && Object.keys(state.pendingSaves).length) {
+    state.saveState = "error";
+    state.saveError = "Some earlier work is not saved yet. Tap Retry save.";
+  }
 }
 
 function friendlySaveNote(message) {
@@ -1901,399 +1682,128 @@ function friendlySaveNote(message) {
   if (text.startsWith("report:")) return "Report saved. It is on the dashboard.";
   if (text.startsWith("board:")) return "Task saved. It is on the live board.";
   if (text.startsWith("hr:")) return "HR saved.";
+  if (text.startsWith("payroll:")) return "Salaries saved.";
   if (text.startsWith("team:") || text.startsWith("auth:")) return "People saved.";
   return "Saved. The team can see it now.";
 }
 
-function markSaved(message) {
-  state.saveState = "saved";
-  state.saveError = "";
-  state.saveAttempt = 0;
-  state.saveNote = friendlySaveNote(message);
-  state.lastSaveJob = null;
-}
-
-function rememberSaveJob(kind, message) {
-  state.lastSaveJob = { kind, message, at: Date.now() };
-}
-
 function retryLastSave() {
-  const job = state.lastSaveJob;
-  if (!job) return;
-  if (job.kind === "tasks") saveTasks(job.message);
-  else if (job.kind === "reports") saveReports(job.message);
-  else if (job.kind === "hr") saveHr(job.message);
-  else if (job.kind === "attend") saveAttendance(job.message);
-  else if (job.kind === "team") saveTeam(job.message);
-  else if (job.kind === "auth") saveAuth(job.message);
+  for (const [file, message] of Object.entries(state.pendingSaves)) saveFile(file, message, "Saving…");
 }
 
-async function githubGet(url, withAuth) {
-  return fetch(url, { headers: withAuth ? githubHeaders() : githubReadHeaders() });
-}
-
-async function githubGetPreferAuth(url) {
-  if (writeToken()) {
-    const auth = await githubGet(url, true);
-    if (auth.ok) return auth;
-  }
-  return githubGet(url, false);
-}
-
-async function fetchHeadSha() {
-  const { owner, repo, branch } = repoInfo();
-  const res = await githubGetPreferAuth(
-    `https://api.github.com/repos/${owner}/${repo}/git/ref/heads/${encodeURIComponent(branch)}?t=${Date.now()}`
-  );
-  if (!res.ok) return "";
-  const json = await res.json();
-  return json.object?.sha || "";
-}
-
-async function dbGetRaw(path) {
-  const { owner, repo, branch } = repoInfo();
-  const res = await fetch(
-    `https://raw.githubusercontent.com/${owner}/${repo}/${encodeURIComponent(branch)}/${path}?t=${Date.now()}`
-  );
-  if (!res.ok) throw new Error(`GitHub ${res.status}`);
-  return res.json();
-}
-
-async function dbGetFresh(path) {
-  try {
-    return await dbGet(path);
-  } catch (_) {
-    return dbGetRaw(path);
-  }
-}
-
-async function refreshShaTree() {
-  const { owner, repo, branch } = repoInfo();
-  const res = await githubGetPreferAuth(
-    `https://api.github.com/repos/${owner}/${repo}/git/trees/${encodeURIComponent(branch)}?recursive=1&t=${Date.now()}`
-  );
-  if (!res.ok) return false;
-  const json = await res.json();
-  for (const item of json.tree || []) {
-    if (item.type === "blob" && item.path && item.sha) state.shas[item.path] = item.sha;
-  }
-  persistShaCache();
-  return true;
-}
-
-async function dbGet(path, ref) {
-  const { owner, repo, branch } = repoInfo();
-  const at = ref || branch;
-  const url = `https://api.github.com/repos/${owner}/${repo}/contents/${path}?ref=${encodeURIComponent(at)}&t=${Date.now()}`;
-  const res = await githubGetPreferAuth(url);
-  if (!res.ok) {
-    if (res.status === 403) throw new Error("GitHub is busy. Wait a few seconds, then try again.");
-    throw new Error(`GitHub ${res.status}`);
-  }
-  const json = await res.json();
-  if (!json?.sha || (json.type && json.type !== "file")) throw new Error("GitHub file was not ready.");
-  const data = decodeGithubFile(json);
-  rememberSha(path, json.sha);
-  return data;
-}
-
-async function readRemoteForSave(path) {
-  try {
-    return await dbGet(path);
-  } catch (_) {}
-  try {
-    return await dbGetRaw(path);
-  } catch (_) {
-    return null;
-  }
-}
-
-async function ensureFileSha(path) {
-  if (state.shas[path]) return state.shas[path];
-  await refreshShaTree();
-  if (state.shas[path]) return state.shas[path];
-  try {
-    await dbGet(path);
-  } catch (_) {}
-  return state.shas[path] || "";
-}
-
-function applyRemoteMerge(path, remote, payload) {
-  if (path.endsWith("daily-tasks.json")) {
-    payload = mergeTaskFiles(remote, payload);
-    state.tasksFile = payload;
-  } else if (path.endsWith("reports.json")) {
-    payload = mergeReports(remote, payload);
-    state.reportsFile = payload;
-  } else if (path.endsWith("hr.json")) {
-    payload = mergeHr(remote, payload);
-    state.hrFile = payload;
-  } else if (path.endsWith("attendance.json")) {
-    payload = mergeAttendance(remote, payload);
-    state.attendFile = payload;
-  } else if (path.endsWith("github.json")) {
-    payload = publicBoardCfg({ ...remote, ...payload });
-    state.githubCfg = payload;
-  } else if (path.endsWith("team.json")) {
-    payload = mergeTeam(remote, payload);
-    state.team = payload;
-  } else if (path.endsWith("auth.json")) {
-    payload = mergeAuth(remote, payload);
-    state.auth = payload;
-  }
-  return payload;
-}
-
-async function dbPut(path, data, message) {
-  cacheBoard();
-  loadShaCache();
-  const { owner, repo, branch } = repoInfo();
-  const token = writeToken();
-  if (!token) {
-    state.saveState = "local-only";
-    return false;
-  }
-  let payload = data;
-  let lastError = "";
-  const maxAttempts = 8;
-  for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
-    state.saveAttempt = attempt + 1;
-    if (attempt > 0) {
-      state.saveState = "saving";
-      state.saveNote = `Busy board — merging and retrying (${attempt + 1}/${maxAttempts})…`;
-      if (canSafeRender()) render(true);
-    }
-    const remote = await readRemoteForSave(path);
-    if (!remote) {
-      lastError = "GitHub did not return the file yet. Retrying…";
-      await waitMs(saveBackoff(attempt));
-      continue;
-    }
-    payload = applyRemoteMerge(path, remote, payload);
-    const sha = state.shas[path] || await ensureFileSha(path);
-    if (!sha) {
-      lastError = "GitHub did not return the file yet. Retrying…";
-      await waitMs(saveBackoff(attempt));
-      continue;
-    }
-    let res;
-    try {
-      res = await fetch(
-        `https://api.github.com/repos/${owner}/${repo}/contents/${path}`,
-        {
-          method: "PUT",
-          headers: githubHeaders({ "Content-Type": "application/json" }),
-          body: JSON.stringify({
-            message,
-            content: toBase64(JSON.stringify(payload, null, 2) + "\n"),
-            branch,
-            sha,
-          }),
-        }
-      );
-    } catch (err) {
-      lastError = fetchErrorMessage(err);
-      await waitMs(saveBackoff(attempt));
-      continue;
-    }
-    if (res.ok) {
-      const json = await res.json();
-      rememberSha(path, json.content?.sha || sha);
-      state.headSha = json.commit?.sha || state.headSha;
-      if (path.endsWith("daily-tasks.json")) state.taskCommitSha = json.commit?.sha || "";
-      markSaved(message);
-      cacheBoard();
-      return true;
-    }
-    const text = await res.text();
-    if (res.status === 409 || res.status === 422) {
-      lastError = "Someone else saved at the same time. Merging and retrying…";
-      try { await dbGet(path); } catch (_) { await refreshShaTree(); }
-      await waitMs(saveBackoff(attempt));
-      continue;
-    }
-    if (res.status === 403) {
-      lastError = "GitHub is busy. Retrying…";
-      await waitMs(400 + saveBackoff(attempt));
-      continue;
-    }
-    if (res.status === 401) {
-      forgetBoardKey();
-      state.saveState = "local-only";
-      state.connectError = "GitHub rejected the board key. It expired or was deleted. Paste the new one below.";
-      throw new Error("GitHub could not save. Paste a new board key to reconnect.");
-    }
-    throw new Error(`GitHub ${res.status}: ${text.slice(0, 140)}`);
-  }
-  throw new Error(lastError || "Could not save to GitHub after several tries. Tap Retry save, or Refresh then try again.");
-}
-
-async function loadAll() {
-  if (state.session) state.who = state.session.who;
-  dropStaleCaches();
-  loadShaCache();
-  const local = async () => {
-    const [team, auth, drive, projects, tasksFile, reportsFile, githubCfg, hrFile, attendFile] = await Promise.all([
-      fetchLocal("./helal/team.json"),
-      fetchLocal("./helal/auth.json"),
-      fetchLocal("./helal/drive.json"),
-      fetchLocal("./helal/projects.json"),
-      fetchLocal("./helal/daily-tasks.json"),
-      fetchLocal("./helal/reports.json"),
-      fetchLocal("./helal/github.json"),
-      fetchLocal("./helal/hr.json").catch(() => emptyHr()),
-      fetchLocal("./helal/attendance.json").catch(() => emptyAttendance()),
-    ]);
-    Object.assign(state, { team, auth, drive, projects, tasksFile, reportsFile, githubCfg, hrFile, attendFile });
-  };
-
-  try {
-    await local();
-  } catch (_) {
-    hydrateFromCache();
-  }
-  const cache = readCacheFiles();
-  try {
-    const localCfg = state.githubCfg;
-    let remoteCfg = null;
-    try {
-      remoteCfg = await dbGet("helal/github.json");
-    } catch (_) {
-      remoteCfg = await dbGetRaw("helal/github.json").catch(() => null);
-    }
-    const githubCfg = publicBoardCfg({ ...(localCfg || {}), ...(remoteCfg || {}) });
-    state.githubCfg = githubCfg;
-    const [team, auth, drive, projects, tasksFile, reportsFile, hrFile, attendFile] = await Promise.all([
-      dbGetFresh("helal/team.json"),
-      dbGetFresh("helal/auth.json"),
-      dbGetFresh("helal/drive.json"),
-      dbGetFresh("helal/projects.json"),
-      dbGetFresh("helal/daily-tasks.json"),
-      dbGetFresh("helal/reports.json"),
-      dbGetFresh("helal/hr.json").catch(() => emptyHr()),
-      dbGetFresh("helal/attendance.json").catch(() => emptyAttendance()),
-    ]);
-    Object.assign(state, { drive, projects, githubCfg });
-    state.team = mergeTeam(team, state.team);
-    state.auth = mergeAuth(auth, state.auth);
-    const replay = mineNewerFile(tasksFile, cache.tasks);
-    state.tasksFile = mergeTaskFiles(tasksFile, replay);
-    state.reportsFile = mergeReports(reportsFile || emptyReports(), cache.reports);
-    state.hrFile = mergeHr(hrFile || emptyHr(), cache.hr);
-    state.attendFile = mergeAttendance(attendFile || emptyAttendance(), cache.attend);
-    state.hrQuarter = state.hrQuarter || currentQuarter();
-    state.hrMonth = state.hrMonth || today().slice(0, 7);
-    state.saveState = writeToken() ? "saved" : "idle";
-    if (!state.saveNote) state.saveNote = "Ready. New work will save to GitHub.";
-    await refreshShaTree();
-    cacheBoard();
-    persistShaCache();
-    if (replay && writeToken()) saveTasks(`board: ${state.who} replay unsaved moves`);
-  } catch (_) {
-    state.tasksFile = mergeTaskFiles(state.tasksFile, cache.tasks);
-    state.reportsFile = mergeReports(state.reportsFile || emptyReports(), cache.reports);
-    state.hrFile = mergeHr(state.hrFile || emptyHr(), cache.hr);
-    state.attendFile = mergeAttendance(state.attendFile || emptyAttendance(), cache.attend);
-  }
-  if (!state.hrFile) state.hrFile = emptyHr();
-  if (!state.attendFile) state.attendFile = emptyAttendance();
-  if (!state.reportsFile) state.reportsFile = emptyReports();
-  state.hrQuarter = state.hrQuarter || currentQuarter();
-  state.hrMonth = state.hrMonth || today().slice(0, 7);
-  state.hrPerson = state.hrPerson || "";
-  state.attendWeek = state.attendWeek || fridayStart(today());
-
-  state.reportDay = state.reportDay || today();
-  state.calMonth = state.calMonth || today().slice(0, 7);
-  state.dueDraft = state.dueDraft || today();
-  state.dueMonth = state.dueMonth || today().slice(0, 7);
-  state.workMonth = state.workMonth || thisMonth();
-  lastCairoDay = today();
-  if (state.session && !people().some((p) => p.name === state.session.who)) logout();
-  else if (state.session) {
-    state.who = state.session.who;
-    syncSessionRole();
-  }
-  persistClosedMonths();
-}
-
-let saveChain = Promise.resolve();
-
-function enqueueSave(job) {
-  state.saveState = "saving";
-  const run = saveChain.then(job, job);
-  saveChain = run.then(() => {}, () => {});
-  return run;
-}
-
-async function saveTasks(message) {
+function saveFile(file, message, note) {
+  state.pendingSaves[file] = message;
   return enqueueSave(async () => {
-    rememberSaveJob("tasks", message);
+    if (!state.session) return;
     state.saveState = "saving";
     state.saveError = "";
-    state.saveAttempt = 0;
-    state.saveNote = "Saving…";
-    stampMonthArchives();
+    state.saveNote = note;
+    if (file === "tasks" || file === "hr") stampMonthArchives();
+    keepUnsaved();
     if (!uiOverlayOpen() && canSafeRender()) render(true);
     try {
-      const ok = await Promise.race([
-        dbPut("helal/daily-tasks.json", state.tasksFile, message),
-        waitMs(45000).then(() => {
-          throw new Error("Save timed out. Tap Retry save, or Refresh then try again.");
-        }),
-      ]);
-      if (!ok && state.saveState === "saving") {
-        state.saveState = writeToken() ? "error" : "local-only";
-        if (state.saveState === "error") {
-          state.saveError = "Could not save to GitHub. Tap Retry save.";
-        }
+      const denied = await (ROW_FILES.includes(file) ? sendRows(file, message) : sendWhole(file, message));
+      delete state.pendingSaves[file];
+      if (denied.length) throw new Error(denied[0].message);
+      showSaved(friendlySaveNote(message));
+    } catch (err) {
+      if (err.status === 401) {
+        await readFailed(err);
+        return;
       }
-      if (canSafeRender()) render(true);
-    } catch (err) {
       state.saveState = "error";
-      state.saveError = fetchErrorMessage(err);
-      if (canSafeRender()) render(true);
+      state.saveError = err.message;
     }
+    keepUnsaved();
+    if (canSafeRender()) render(true);
   });
 }
 
-async function saveReports(message) {
-  return enqueueSave(async () => {
-    rememberSaveJob("reports", message);
-    state.saveState = "saving";
-    state.saveError = "";
-    state.saveAttempt = 0;
-    state.saveNote = "Saving report…";
-    render();
+async function sendRows(file, message) {
+  const changes = changesSince(file, serverRows[file]);
+  if (!changes.length) return [];
+  const sent = rowTexts(localRows(file));
+  const res = await api("save", { file, changes, message });
+  saveCount += 1;
+  // Anything changed on screen while this save was travelling stays, and goes with the next save.
+  acceptFile(file, res, changesSince(file, sent));
+  return res.denied;
+}
+
+async function sendWhole(file, message) {
+  for (let attempt = 0; attempt < 4; attempt += 1) {
     try {
-      await dbPut("helal/reports.json", state.reportsFile, message);
-      render();
+      const res = await api("save", { file, data: state[SLOTS[file]], sha: versions[file], message });
+      saveCount += 1;
+      versions[file] = res.sha;
+      return [];
     } catch (err) {
-      state.saveState = "error";
-      state.saveError = fetchErrorMessage(err);
-      render();
+      if (err.status !== 409) throw err;
+      state[SLOTS[file]] = file === "hr" ? mergeHr(err.body.data, state.hrFile) : mergeTeam(err.body.data, state.team);
+      versions[file] = err.body.sha;
     }
+  }
+  throw new Error("Someone else is saving the same page. Wait a moment, then tap Retry save.");
+}
+
+const saveTasks = (message) => saveFile("tasks", message, "Saving…");
+const saveReports = (message) => saveFile("reports", message, "Saving report…");
+const saveAttendance = (message) => saveFile("attendance", message, "Saving attendance…");
+const saveHr = (message) => saveFile("hr", message, "Saving HR…");
+const saveTeam = (message) => saveFile("team", message, "Saving people…");
+
+function savePassword(name, password) {
+  return enqueueSave(async () => {
+    const person = allPeople().find((p) => samePerson(p.name, name));
+    try {
+      if (state.pendingSaves.team) throw new Error(`${name} was not saved, so there is no password yet. Tap Retry save, then press New password.`);
+      await api("password", { id: person.id, proof: await passwordProof(person.id, password) });
+      state.issuedPins = { ...state.issuedPins, [person.name]: password };
+      showSaved(`New password for ${person.name}. Copy it from People now.`);
+    } catch (err) {
+      if (err.status === 401) {
+        await readFailed(err);
+        return;
+      }
+      state.saveState = "error";
+      state.saveError = err.message;
+    }
+    render();
   });
 }
 
-async function saveHr(message) {
-  return enqueueSave(async () => {
-    rememberSaveJob("hr", message);
-    state.saveState = "saving";
-    state.saveError = "";
-    state.saveAttempt = 0;
-    state.saveNote = "Saving HR…";
-    stampMonthArchives();
-    render();
-    try {
-      await dbPut("helal/hr.json", state.hrFile, message);
-      render();
-    } catch (err) {
-      state.saveState = "error";
-      state.saveError = fetchErrorMessage(err);
-      render();
-    }
-  });
+/* ---------- Sign-in ---------- */
+
+async function signInWith(send) {
+  state.loginError = "";
+  try {
+    await send();
+    Object.assign(state, { view: "apps", appsOpen: false, helpOpen: true, helpMessages: [], saveNote: "" });
+    await loadAll();
+  } catch (err) {
+    state.loginError = err.message;
+  }
+  render(true);
+}
+
+const login = (id, password) =>
+  signInWith(async () => api("login", { id, proof: await passwordProof(id, password) }));
+
+const firstSetup = (code, id, password) =>
+  signInWith(async () => api("setup", { code: code.trim(), proof: await passwordProof(id, password) }));
+
+async function logout() {
+  if (hasUnsavedWork() && !window.confirm("Some of your work is not saved yet. Log out and lose it?")) return;
+  try {
+    await api("logout", {});
+    localStorage.removeItem(LS_UNSAVED);
+    clearReportDraft();
+    await showSignIn();
+  } catch (err) {
+    state.saveState = "error";
+    state.saveError = `You are still signed in. ${err.message}`;
+  }
+  render(true);
 }
 
 function pickNewerFile(remote, local) {
@@ -2336,202 +1846,15 @@ function mergeTeam(remote, local) {
   };
 }
 
-function mergeAuth(remote, local) {
-  const newer = pickNewerFile(remote, local) || {};
-  const older = newer === local ? remote : local;
-  const users = {};
-  for (const name of new Set([...Object.keys(older?.users || {}), ...Object.keys(newer?.users || {})])) {
-    const row = { ...(older?.users?.[name] || {}), ...(newer?.users?.[name] || {}) };
-    if (row.pin_hash) users[name] = { pin_hash: row.pin_hash };
-  }
-  return {
-    note: "Passwords are stored as hashes. They cannot be read from the public files.",
-    updated_at: newer.updated_at || older?.updated_at || "",
-    users,
-  };
-}
-
 function slugPersonId(name) {
   return String(name || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || `p-${Date.now().toString(36)}`;
 }
 
-function makePersonPin(name) {
+function makePersonPin() {
+  // 10 characters without look-alikes: about 50 bits.
   const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  let tail = "";
-  for (let i = 0; i < 4; i += 1) tail += alphabet[Math.floor(Math.random() * alphabet.length)];
-  const tag = String(name || "User").replace(/[^A-Za-z]/g, "") || "User";
-  return `Helal-${tag}-${tail}`;
-}
-
-async function saveTeam(message) {
-  return enqueueSave(async () => {
-    rememberSaveJob("team", message);
-    state.saveState = "saving";
-    state.saveError = "";
-    state.saveNote = "Saving people…";
-    render();
-    try {
-      if (!state.team.updated_at) state.team.updated_at = new Date().toISOString();
-      await dbPut("helal/team.json", state.team, message);
-      render();
-    } catch (err) {
-      state.saveState = "error";
-      state.saveError = fetchErrorMessage(err);
-      render();
-    }
-  });
-}
-
-async function saveAuth(message) {
-  return enqueueSave(async () => {
-    rememberSaveJob("auth", message);
-    state.saveState = "saving";
-    state.saveError = "";
-    state.saveNote = "Saving login…";
-    render();
-    try {
-      if (!state.auth) state.auth = { users: {} };
-      state.auth.updated_at = new Date().toISOString();
-      await dbPut("helal/auth.json", state.auth, message);
-      render();
-    } catch (err) {
-      state.saveState = "error";
-      state.saveError = fetchErrorMessage(err);
-      render();
-    }
-  });
-}
-
-async function saveAttendance(message) {
-  return enqueueSave(async () => {
-    rememberSaveJob("attend", message);
-    state.saveState = "saving";
-    state.saveError = "";
-    state.saveNote = "Saving attendance…";
-    render();
-    try {
-      await dbPut("helal/attendance.json", state.attendFile, message);
-      render();
-    } catch (err) {
-      state.saveState = "error";
-      state.saveError = fetchErrorMessage(err);
-      render();
-    }
-  });
-}
-
-let pullBusy = false;
-let pullTick = 0;
-
-async function pullRemoteBoard() {
-  if (!state.session || state.saveState === "saving" || pullBusy || uiBusy()) return;
-  pullBusy = true;
-  pullTick += 1;
-  try {
-    const live = [
-      dbGetFresh("helal/daily-tasks.json"),
-      dbGetFresh("helal/attendance.json").catch(() => state.attendFile || emptyAttendance()),
-    ];
-    if (state.view === "report" || state.view === "review" || pullTick % 2 === 0) {
-      live.push(dbGetFresh("helal/reports.json").catch(() => state.reportsFile));
-    } else {
-      live.push(Promise.resolve(state.reportsFile));
-    }
-    const [remoteTasks, remoteAttend, remoteReports] = await Promise.all(live);
-    let remoteHr = state.hrFile || emptyHr();
-    let remoteTeam = state.team;
-    let remoteAuth = state.auth;
-    if (pullTick % 4 === 0) await refreshShaTree();
-    if (pullTick % 5 === 0) {
-      [remoteHr, remoteTeam, remoteAuth] = await Promise.all([
-        dbGetFresh("helal/hr.json").catch(() => state.hrFile || emptyHr()),
-        dbGetFresh("helal/team.json").catch(() => state.team),
-        dbGetFresh("helal/auth.json").catch(() => state.auth),
-      ]);
-    }
-    if (state.saveState === "saving" || uiBusy()) return;
-    const before = boardDataSignature();
-    const replay = mineNewerFile(remoteTasks, state.tasksFile);
-    const nextTasks = mergeTaskFiles(remoteTasks || { days: [] }, replay || { days: [] });
-    const nextReports = mergeReports(remoteReports || emptyReports(), state.reportsFile || emptyReports());
-    const nextAttend = mergeAttendance(remoteAttend || emptyAttendance(), state.attendFile || emptyAttendance());
-    const nextSig = [
-      tasksSignature(nextTasks),
-      attendSignature(nextAttend),
-      reportsSignature(nextReports),
-    ].join("||");
-    if (nextSig === before) {
-      if (remoteTeam) state.team = mergeTeam(remoteTeam, state.team);
-      if (remoteAuth) state.auth = mergeAuth(remoteAuth, state.auth);
-      if (pullTick % 5 === 0) state.hrFile = remoteHr || emptyHr();
-      if (state.session && !people().some((p) => p.name === state.session.who)) logout();
-      else syncSessionRole();
-      return;
-    }
-    state.tasksFile = nextTasks;
-    state.reportsFile = nextReports;
-    state.attendFile = nextAttend;
-    state.hrFile = remoteHr || emptyHr();
-    if (remoteTeam) state.team = mergeTeam(remoteTeam, state.team);
-    if (remoteAuth) state.auth = mergeAuth(remoteAuth, state.auth);
-    if (state.session && !people().some((p) => p.name === state.session.who)) {
-      logout();
-      return;
-    }
-    syncSessionRole();
-    cacheBoard();
-    lastBoardSig = nextSig;
-    if (!uiBusy()) render();
-  } catch (_) {
-  } finally {
-    pullBusy = false;
-  }
-}
-
-async function login(who, pin) {
-  const person = people().find((p) => p.name === who);
-  if (!person) {
-    state.loginError = "This name is not active. Ask an admin.";
-    render();
-    return;
-  }
-  const ok = await pinMatches(who, pin);
-  if (!ok) {
-    state.loginError = "Wrong password for this name.";
-    render();
-    return;
-  }
-  const role = accessFor(who);
-  state.session = { who, role };
-  state.who = who;
-  state.loginError = "";
-  state.view = "apps";
-  state.appsOpen = false;
-  state.helpOpen = true;
-  state.helpMessages = [];
-  localStorage.setItem(LS_SESSION, JSON.stringify(state.session));
-  try {
-    localStorage.removeItem("helal.session");
-    localStorage.removeItem("helal.session.v2");
-  } catch (_) {}
-  state.headSha = "";
-  state.taskCommitSha = "";
-  render();
-  persistClosedMonths();
-  pullRemoteBoard();
-}
-
-function logout() {
-  state.session = null;
-  state.who = "";
-  state.reportEditing = false;
-  state.lastSaveJob = null;
-  state.helpOpen = true;
-  state.helpMessages = [];
-  clearReportDraft();
-  localStorage.removeItem(LS_SESSION);
-  document.querySelectorAll("body > .help-root, body > .help-fab").forEach((el) => el.remove());
-  render();
+  const picks = [...crypto.getRandomValues(new Uint8Array(10))].map((n) => alphabet[n % 32]).join("");
+  return `Helal-${picks.slice(0, 5)}-${picks.slice(5)}`;
 }
 
 function ensureTasksFile() {
@@ -2619,7 +1942,7 @@ function applyStatus(taskId, next, extra = {}) {
   if (state.openTaskId === taskId && (next === "Review" || next === "Done")) {
     state.openTaskId = null;
   }
-  cacheBoard();
+  keepUnsaved();
   state.saveState = "saving";
   state.saveError = "";
   render(true);
@@ -2647,7 +1970,7 @@ function setStatus(taskId, next) {
       return;
     }
     // Late Review moves must not open a blocking popup — that froze members.
-    // Auto-note the delay and save Review to GitHub in one step.
+    // Auto-note the delay and save Review in one step.
     if (next === "Review" && task.due && task.due < today() && !task.delay_reason) {
       applyStatus(taskId, next, {
         delay_reason: "Other",
@@ -2700,7 +2023,7 @@ function assignTask({ who, space, title, due, drive, project, status, notes }) {
   });
   state.creating = false;
   state.draft = null;
-  cacheBoard();
+  keepUnsaved();
   state.saveState = "saving";
   state.saveError = "";
   render();
@@ -2753,7 +2076,7 @@ function submitReport(fields) {
   state.reportDay = day;
   state.calMonth = state.reportDay.slice(0, 7);
   clearReportDraft();
-  cacheBoard();
+  keepUnsaved();
   state.saveState = "saving";
   state.saveError = "";
   render();
@@ -2783,17 +2106,14 @@ function cancelReportEdit() {
 }
 
 function banner() {
-  if (!writeToken() && state.session) return viewConnectBanner();
+  if (!state.session) return null;
   if (state.saveState === "saving") {
     return $("div", { class: "banner" }, state.saveNote || "Saving…");
-  }
-  if (state.saveState === "saved") {
-    return $("div", { class: "banner ok" }, state.saveNote || "Saved. The team can see it now.");
   }
   if (state.saveState === "error") {
     return $("div", { class: "banner err banner-actions" }, [
       $("span", {}, state.saveError || "Save failed."),
-      state.lastSaveJob
+      Object.keys(state.pendingSaves).length
         ? $("button", {
           class: "btn compact",
           type: "button",
@@ -2802,41 +2122,15 @@ function banner() {
         : null,
     ]);
   }
-  if (state.saveState === "local-only") return viewConnectBanner();
+  if (state.keyDaysLeft != null && state.keyDaysLeft <= 14) {
+    return $("div", { class: "banner warn" }, state.keyDaysLeft < 1
+      ? "The server's GitHub key ends today. Add a new one in Cloudflare or saving will stop."
+      : `The server's GitHub key ends in ${state.keyDaysLeft} day${state.keyDaysLeft === 1 ? "" : "s"}. Add a new one in Cloudflare before then or saving will stop.`);
+  }
+  if (state.saveState === "saved") {
+    return $("div", { class: "banner ok" }, state.saveNote || "Saved. The team can see it now.");
+  }
   return null;
-}
-
-function viewConnectBanner() {
-  const key = $("input", {
-    type: "password",
-    placeholder: "github_pat_…",
-    autocomplete: "off",
-  });
-  return $("div", { class: "banner warn connect-box" }, [
-    $("p", {}, "This browser cannot save until you paste the board key. You do this once per browser."),
-    isAdmin()
-      ? $("p", { class: "muted" }, [
-        "Open ",
-        $("a", {
-          href: BOARD_KEY_URL,
-          target: "_blank",
-          rel: "noreferrer",
-        }, "this link"),
-        " while logged in as engamribrahemm. Under Repository access choose Only select repositories, then helal-team. Keep the expiration date and Contents: Read and write. Generate, copy the github_pat_ value, paste it here. Send it to the team privately, never in a file, a task, or a group.",
-      ])
-      : $("p", { class: "muted" }, "Ask Amr for the board key in a private message, then paste it here. Do not paste your Helal login password."),
-    $("form", {
-      class: "connect-form",
-      onsubmit: (e) => {
-        e.preventDefault();
-        connectDatabase(key.value);
-      },
-    }, [
-      key,
-      $("button", { class: "btn primary", type: "submit" }, "Connect database"),
-    ]),
-    state.connectError ? $("p", { class: "banner err" }, state.connectError) : null,
-  ]);
 }
 
 function moveTaskToReview(taskId, event) {
@@ -3060,7 +2354,7 @@ function viewBoard() {
         ]),
         status === "Done"
           ? (canMarkDone()
-            ? $("p", { class: "muted" }, "Mariam, Judi, Gehad, Nouran, leads, and admins can drop here or press Mark done. It saves to GitHub.")
+            ? $("p", { class: "muted" }, "Mariam, Judi, Gehad, Nouran, leads, and admins can drop here or press Mark done. It saves for the whole team.")
             : $("p", { class: "muted" }, "Ask Mariam, Judi, Gehad, Nouran, your lead, or an admin to mark Done."))
           : (canAssignTasks()
             ? $("button", {
@@ -4682,7 +3976,7 @@ function viewMy() {
   return [
     pageShell(pageHero(
       "My work",
-      "Add a Drive link, then press To Review. It saves to GitHub.",
+      "Add a Drive link, then press To Review. It saves for the whole team.",
       { label: "Open now", value: String(openAll.length) }
     )),
     newN
@@ -4717,7 +4011,7 @@ function viewMy() {
       : $("p", { class: "empty" }, "Nothing open right now. You’re clear — check Attendance or submit Report this evening."),
     $("section", { class: "done-section" }, [
       $("h2", {}, "Done"),
-      $("p", { class: "muted" }, "When Amr, Moamen, or your lead check a task done, it stays here for the month and in the GitHub database."),
+      $("p", { class: "muted" }, "When Amr, Moamen, or your lead check a task done, it stays here for the month and in the Helal database."),
       finished.length
         ? $("div", { class: "cards", style: "margin-top:14px" }, finished.map((task) => doneCard(task, { checked: true })))
         : $("p", { class: "empty" }, "No done tasks this month yet."),
@@ -5868,7 +5162,7 @@ function viewReview() {
     ]),
     $("section", { class: "done-section" }, [
       $("h2", {}, `Done · ${day}${personLabel}`),
-      $("p", { class: "muted" }, "Checked work stays here and on the member’s Done list. It is stored in helal/daily-tasks.json on GitHub."),
+      $("p", { class: "muted" }, "Checked work stays here and on the member’s Done list."),
       doneDay.length
         ? $("div", { class: "cards", style: "margin-top:14px" }, doneDay.map((t) => doneCard(t, { checked: true })))
         : $("p", { class: "empty" }, who ? `No done tasks for ${who} on this day.` : "No tasks marked done on this day."),
@@ -6319,7 +5613,7 @@ function personCard(p) {
         $("strong", {}, "New password — copy now"),
         $("code", {}, issued),
       ])
-      : $("p", { class: "muted people-card-hint" }, "Password is hashed. New password shows once."),
+      : $("p", { class: "muted people-card-hint" }, "Passwords are kept on the server. A new password shows once."),
     $("div", { class: "people-card-actions" }, [
       $("button", {
         class: "btn ghost",
@@ -6606,9 +5900,6 @@ function renameKeyedRow(map, from, to) {
 
 function renamePersonEverywhere(from, to) {
   if (!from || !to || samePerson(from, to)) return;
-  if (!state.auth) state.auth = { users: {} };
-  if (!state.auth.users) state.auth.users = {};
-  renameKeyedRow(state.auth.users, from, to);
   const hr = ensureHr();
   if (!hr.work) hr.work = {};
   renameKeyedRow(hr.work, from, to);
@@ -6653,7 +5944,6 @@ function renamePersonEverywhere(from, to) {
   if (samePerson(state.who, from)) state.who = to;
   if (samePerson(state.session?.who, from)) {
     state.session.who = to;
-    localStorage.setItem(LS_SESSION, JSON.stringify(state.session));
   }
   if (samePerson(state.hrPerson, from)) state.hrPerson = to;
   if (samePerson(state.dashPerson, from)) state.dashPerson = to;
@@ -6722,10 +6012,6 @@ function updatePerson(currentName, fields) {
     saveTasks(`board: rename ${currentName} to ${nextName}`);
     saveReports(`report: rename ${currentName} to ${nextName}`);
     saveAttendance(`attend: rename ${currentName} to ${nextName}`);
-    resetPersonPin(nextName).then(() => {
-      state.saveNote = `Name updated to ${nextName}. New password issued — copy it from People.`;
-      render();
-    });
   }
 }
 
@@ -6752,6 +6038,12 @@ function addPerson(fields) {
     render();
     return;
   }
+  if (fields.pin && fields.pin.length < 10) {
+    state.saveError = "Use a password of at least 10 characters, or leave it empty to get one.";
+    state.saveState = "error";
+    render();
+    return;
+  }
   const person = {
     id: slugPersonId(name),
     name,
@@ -6766,27 +6058,11 @@ function addPerson(fields) {
   if (!state.team.people) state.team.people = [];
   state.team.people.push(person);
   state.team.updated_at = new Date().toISOString();
-  if (!state.auth) state.auth = { users: {} };
-  if (!state.auth.users) state.auth.users = {};
-  const password = fields.pin || makePersonPin(name);
-  rememberIssuedPin(name, password);
   applyPersonEmployment(name, fields);
   render();
-  hashPin(name, password).then((pin_hash) => {
-    if (!pin_hash) {
-      state.saveState = "error";
-      state.saveError = `Could not create a password for ${name}. Try New password.`;
-      render();
-      return;
-    }
-    if (!state.auth.users) state.auth.users = {};
-    state.auth.users[name] = { pin_hash };
-    state.auth.updated_at = new Date().toISOString();
-    saveTeam(`team: add ${name}`);
-    saveAuth(`auth: password for ${name}`);
-    saveHr(`hr: employment + salary for ${name}`);
-    render();
-  });
+  saveTeam(`team: add ${name}`);
+  savePassword(name, fields.pin || makePersonPin());
+  saveHr(`hr: employment + salary for ${name}`);
 }
 
 function setPersonActive(name, active) {
@@ -6809,17 +6085,8 @@ function setPersonActive(name, active) {
   saveHr(`hr: ${active ? "restore" : "archive"} payroll for ${name}`);
 }
 
-async function resetPersonPin(name) {
-  if (!state.auth) state.auth = { users: {} };
-  if (!state.auth.users) state.auth.users = {};
-  const password = makePersonPin(name);
-  const pin_hash = await hashPin(name, password);
-  if (!pin_hash) return;
-  state.auth.users[name] = { pin_hash };
-  state.auth.updated_at = new Date().toISOString();
-  rememberIssuedPin(name, password);
-  render();
-  saveAuth(`auth: new password for ${name}`);
+function resetPersonPin(name) {
+  savePassword(name, makePersonPin());
 }
 
 function monthTimeStats(month) {
@@ -6932,7 +6199,7 @@ function stampMonthArchives() {
 }
 
 function persistClosedMonths() {
-  if (!state.session || !writeToken()) return;
+  if (!state.session) return;
   if (state.saveState === "saving") return;
   if (!stampMonthArchives()) return;
   saveTasks(`board: store closed months`);
@@ -7262,7 +6529,7 @@ function viewGuide() {
         { label: "Cairo", value: today() }
       ),
       $("div", { class: "page-body sop-intro" }, [
-        $("p", {}, "Helal is the live team board. Tasks, attendance, and reports save to GitHub for everyone. Files stay in Google Drive. Use Helal bot (bottom-right) anytime you forget a step."),
+        $("p", {}, "Helal is the live team board. Tasks, attendance, and reports save for everyone. Files stay in Google Drive. Use Helal bot (bottom-right) anytime you forget a step."),
         $("nav", { class: "sop-toc", "aria-label": "SOP sections" }, toc.map(([id, label]) => sopTocBtn(id, label))),
       ])
     ),
@@ -7274,7 +6541,7 @@ function viewGuide() {
           "Paste the Drive link on the card before you send to Review.",
           "Move status as you work: To do → In progress → Review → Done.",
           "Submit one evening report every Cairo day you worked.",
-          "Hard-refresh after Amr says the board updated.",
+          "Refresh the page after Amr says the board updated.",
         ],
         [
           "Upload files into GitHub or chat instead of Drive.",
@@ -7425,10 +6692,10 @@ function viewGuide() {
 
     sopBlock("save", "11", "Saving, refresh, errors", [
       sopList([
-        "A green Saved message means GitHub has the update for the whole team.",
+        "A green Saved message means the whole team has the update.",
         "If two people save at once, Helal retries. Use Retry save on the red banner if needed.",
-        "After Amr pushes a system update, hard-refresh the page (cache bust on the live board).",
-        "Board key expired or save still failing? Message Amr — do not keep hammering Save.",
+        "After Amr pushes a system update, refresh the page.",
+        "Save still failing? Message Amr — do not keep hammering Save.",
       ], false),
     ]),
 
@@ -7483,7 +6750,7 @@ function viewAdminGuide() {
 
 function viewWelcome() {
   const who = $("select", {}, people().map((p) =>
-    $("option", { value: p.name, selected: p.name === "Amr" }, p.name)
+    $("option", { value: p.id }, p.name)
   ));
   const pin = $("input", {
     type: "password",
@@ -7491,6 +6758,8 @@ function viewWelcome() {
     placeholder: "Password",
     autocomplete: "current-password",
   });
+  // The owner can also open the board with #setup at the end of the link to replace a lost password.
+  const showSetup = state.needsSetup || location.hash === "#setup";
   return $("div", { class: "login-page" }, [
     themeToggleButton("theme-toggle-login"),
     $("div", { class: "login-shell" }, [
@@ -7505,6 +6774,7 @@ function viewWelcome() {
         $("p", { class: "lede" }, "Sign in to continue."),
       ]),
       $("section", { class: "login-card" }, [
+        ...(showSetup ? viewSetup() : [
         $("h2", {}, "Sign in"),
         $("p", { class: "lede" }, "Choose your name and enter your own password."),
         $("form", {
@@ -7519,10 +6789,34 @@ function viewWelcome() {
           state.loginError ? $("p", { class: "banner err" }, state.loginError) : null,
           $("button", { class: "btn primary", type: "submit" }, "Sign in"),
         ]),
+        ]),
         $("p", { class: "cairo" }, `${cairoClock()} · ${cairoTime()} Cairo`),
       ]),
     ]),
   ]);
+}
+
+function viewSetup() {
+  // The server gives the owner first in the list, and only lets the setup code set the owner's password.
+  const owner = people()[0];
+  const code = $("input", { type: "password", required: true, autocomplete: "off" });
+  const pin = $("input", { type: "password", required: true, minlength: "10", autocomplete: "new-password" });
+  return [
+    $("h2", {}, "First sign-in"),
+    $("p", { class: "lede" }, `Enter the setup code saved in Cloudflare, then choose a new password for ${owner.name}.`),
+    $("form", {
+      class: "form",
+      onsubmit: (e) => {
+        e.preventDefault();
+        firstSetup(code.value, owner.id, pin.value);
+      },
+    }, [
+      $("label", {}, ["Setup code", code]),
+      $("label", {}, ["New password (10 characters or more)", pin]),
+      state.loginError ? $("p", { class: "banner err" }, state.loginError) : null,
+      $("button", { class: "btn primary", type: "submit" }, "Save and sign in"),
+    ]),
+  ];
 }
 
 function navItems() {
@@ -7802,7 +7096,7 @@ function helpStaticKnowledge() {
       id: "golden",
       keys: ["golden rules", "rules", "don't", "dont", "never", "must"],
       title: "Golden rules",
-      body: "Do: name tasks content type | publish day; paste Drive before Review; move To do → In progress → Review → Done; submit one evening Report per Cairo day; hard-refresh after Amr updates. Don't: upload to GitHub/chat instead of Drive; leave ready work without Drive; mark your own Done (unless admin/social/lead); mix months; send daily report on WhatsApp.",
+      body: "Do: name tasks content type | publish day; paste Drive before Review; move To do → In progress → Review → Done; submit one evening Report per Cairo day; refresh after Amr updates. Don't: upload to GitHub/chat instead of Drive; leave ready work without Drive; mark your own Done (unless admin/social/lead); mix months; send daily report on WhatsApp.",
       go: "guide",
     },
     {
@@ -7857,7 +7151,7 @@ function helpStaticKnowledge() {
       id: "board",
       keys: ["board", "kanban", "drag", "filters"],
       title: "Board",
-      body: "Kanban for the team. Members mainly use My work. Admins/social/leads filter by person/client/focus (due, overdue, missing Drive). Green Saved = on GitHub for everyone.",
+      body: "Kanban for the team. Members mainly use My work. Admins/social/leads filter by person/client/focus (due, overdue, missing Drive). Green Saved = live for everyone.",
       go: "board",
     },
     {
@@ -7975,7 +7269,7 @@ function helpStaticKnowledge() {
       id: "save",
       keys: ["save", "retry", "github", "not saving", "error", "conflict", "hard-refresh", "refresh"],
       title: "Saving & refresh",
-      body: "Green Saved = live for the team. Retry save on conflict. Hard-refresh after Amr pushes updates. Key expired → message Amr.",
+      body: "Green Saved = live for the team. Retry save on conflict. Refresh after Amr pushes updates. Still failing → message Amr.",
     },
     {
       id: "theme",
@@ -8543,13 +7837,10 @@ function viewChrome() {
           : null,
         $("button", {
           class: "btn ghost compact",
-          onclick: () => {
-            state.headSha = "";
-            loadAll().then(render);
-          },
+          onclick: refreshBoard,
         }, "Refresh"),
         themeToggleButton(),
-        $("button", { class: "btn ghost compact", onclick: logout }, "Log out"),
+        $("button", { class: "btn ghost compact", onclick: () => logout() }, "Log out"),
       ]),
     ]),
   ];
@@ -8649,7 +7940,7 @@ function watchCairoDay() {
 
 loadAll()
   .then(() => {
-    render();
+    render(true);
     watchCairoDay();
   })
   .catch((err) => {

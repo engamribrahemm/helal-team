@@ -4,22 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Helal</title>
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-    <script>
-      try {
-        var t = localStorage.getItem("helal.theme");
-        document.documentElement.dataset.theme = t === "bright" ? "bright" : "dark";
-      } catch (e) {
-        document.documentElement.dataset.theme = "dark";
-      }
-    </script>
+    <meta name="robots" content="noindex" />
+    <script src="./theme.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=20261019-gehad-social" />
+    <link rel="stylesheet" href="./styles.css" />
     <link rel="icon" href="./assets/helal-mark.png" />
   </head>
   <body>
@@ -33,6 +26,7 @@
         <p class="boot-copy">Loading your board…</p>
       </div>
     </div>
-    <script src="./app.js?v=20261226-private-key"></script>
+    <script src="./rows.js"></script>
+    <script src="./app.js"></script>
   </body>
 </html>

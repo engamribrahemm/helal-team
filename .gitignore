@@ -7,3 +7,6 @@ Thumbs.db
 .new-pins.json
 helal/passwords.local.json
 helal/*.local.json
+node_modules/
+.wrangler/
+.dev.vars*

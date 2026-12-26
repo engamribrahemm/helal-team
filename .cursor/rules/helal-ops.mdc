@@ -5,17 +5,18 @@ alwaysApply: true
 
 # Helal operating system
 
-Amr owns Helal. This Cursor project is HQ. He sends project overviews and daily tasks in chat. Record them in `helal/` and reply with a tagged assignment list. The team works on the GitHub board (`index.html`), not ClickUp. They log in on the welcome SOP page. Each person has their own password. Amr and Moamen are admins. Admins create or deactivate people on the People tab.
+Amr owns Helal. This Cursor project is HQ. He sends project overviews and daily tasks in chat. Record them in `helal/` and reply with a tagged assignment list. The team works on the Helal board, not ClickUp. They log in on the welcome SOP page. Each person has their own password. Amr and Moamen are admins. Admins create or deactivate people, and give out new passwords, on the People tab. Passwords live only on the server, never in this repo.
 
 ## Live database — never local-only
 
-GitHub repo `engamribrahemm/helal-team` is the Helal database. The live board at GitHub Pages reads those files. When Amr asks for any edit (clients, permissions, tasks, people, Drive links, board behavior), it is not done until it is on GitHub `main` for the whole team.
+The private GitHub repo `engamribrahemm/helal-team` is the Helal database. The Helal server on Cloudflare reads and saves `helal/*.json` on `main`, and serves the board from `web/`. When Amr asks for any edit (clients, permissions, tasks, people, Drive links, board behavior), it is not done until it is on GitHub `main` for the whole team.
 
-1. Change the matching `helal/*.json` and/or `app.js`.
-2. Commit and push to `origin/main`. Pull first if the board wrote newer task/report/attendance files.
-3. Confirm the live file on GitHub has the change. Tell Amr to hard-refresh.
+1. Change the matching `helal/*.json`, the board in `web/`, and/or the server in `server/`.
+2. Commit and push to `origin/main`. Pull first: the server saves the team's tasks, reports, and attendance there all day.
+3. Data edits show on the board within a minute. Changes to `web/` or `server/` go live after Cloudflare finishes its build, then the team refreshes the page.
 4. Do not stop at a local file. The team cannot see a local-only edit.
-5. Never put a GitHub key in any file in this repo, whole or split. The repo is public. Each browser keeps the key in its own storage after Connect. Keys are fine-grained (`github_pat_`), for `helal-team` only, and have an expiration date.
+5. Never put a key or a password in any file in this repo, whole or split. The GitHub key and the setup code are secrets in Cloudflare. See `SETUP.md`.
+6. Who may see or change what is decided in `server/rules.js`. Hiding a button in `web/app.js` protects nothing on its own, so change both and run `npm test`.
 
 ## Team
 
