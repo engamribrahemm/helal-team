@@ -15,6 +15,7 @@ GitHub repo `engamribrahemm/helal-team` is the Helal database. The live board at
 2. Commit and push to `origin/main`. Pull first if the board wrote newer task/report/attendance files.
 3. Confirm the live file on GitHub has the change. Tell Amr to hard-refresh.
 4. Do not stop at a local file. The team cannot see a local-only edit.
+5. Never put a GitHub key in any file in this repo, whole or split. The repo is public. Each browser keeps the key in its own storage after Connect. Keys are fine-grained (`github_pat_`), for `helal-team` only, and have an expiration date.
 
 ## Team
 

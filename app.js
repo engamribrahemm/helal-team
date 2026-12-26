@@ -20,6 +20,9 @@ const BLOCKER_TAGS = [
 ];
 const CAIRO = "Africa/Cairo";
 const LS_SESSION = "helal.session.v3";
+const LS_BOARD_KEY = "helal.ghToken";
+const BOARD_KEY_URL =
+  "https://github.com/settings/personal-access-tokens/new?name=Helal+board&description=Saves+the+Helal+board&target_name=engamribrahemm&expires_in=90&contents=write";
 const LS_THEME = "helal.theme";
 const LS_TASKS = "helal.tasksCache.v6";
 const LS_REPORTS = "helal.reportsCache.v5";
@@ -375,97 +378,80 @@ function repoInfo() {
   };
 }
 
-function assembleBoardKey(cfg) {
-  if (!cfg) return "";
-  const direct = String(cfg.write_token || "").trim();
-  if (/^(ghp_|github_pat_)/.test(direct)) return direct;
-  const prefix = String(cfg.write_prefix || "").trim();
-  const key = String(cfg.write_key || "").trim();
-  if (prefix && key) {
-    const assembled = prefix + key;
-    if (/^(ghp_|github_pat_)/.test(assembled) && assembled.length >= 20) return assembled;
-  }
-  return "";
-}
-
-function persistBoardCfg(cfg, token) {
+// helal/github.json is public. A key must never be written to it or read from it.
+function publicBoardCfg(cfg) {
   const next = { ...(cfg || {}) };
   delete next.write_token;
-  const clean = String(token || assembleBoardKey(cfg) || "").trim();
-  if (clean.startsWith("github_pat_")) {
-    next.write_prefix = "github_pat_";
-    next.write_key = clean.slice("github_pat_".length);
-  } else if (clean.startsWith("ghp_")) {
-    next.write_prefix = "ghp_";
-    next.write_key = clean.slice(4);
-  } else {
-    delete next.write_prefix;
-    delete next.write_key;
-  }
+  delete next.write_prefix;
+  delete next.write_key;
   return next;
 }
 
+// The key lives only in this browser. Old ghp_ keys were public, so they are ignored.
 function writeToken() {
-  const assembled = assembleBoardKey(state.githubCfg);
-  if (/^(ghp_|github_pat_)/.test(assembled)) {
-    try {
-      const stored = localStorage.getItem("helal.ghToken") || "";
-      if (stored && stored !== assembled) localStorage.removeItem("helal.ghToken");
-    } catch (_) {}
-    return assembled;
-  }
   try {
-    const stored = localStorage.getItem("helal.ghToken") || "";
-    if (/^(ghp_|github_pat_)/.test(stored)) return stored;
+    const stored = localStorage.getItem(LS_BOARD_KEY) || "";
+    if (isBoardKey(stored)) return stored;
+    if (stored) localStorage.removeItem(LS_BOARD_KEY);
   } catch (_) {}
   return "";
 }
 
 function forgetBoardKey() {
-  try { localStorage.removeItem("helal.ghToken"); } catch (_) {}
-  if (state.githubCfg) {
-    delete state.githubCfg.write_token;
-    delete state.githubCfg.write_prefix;
-    delete state.githubCfg.write_key;
-  }
+  try { localStorage.removeItem(LS_BOARD_KEY); } catch (_) {}
 }
 
 function isBoardKey(token) {
-  const value = String(token || "").trim();
-  if (!/^(ghp_|github_pat_)/.test(value) || value.length < 20) return false;
-  if (value === state.auth?.admin_pin || value === state.auth?.member_pin) return false;
-  const pins = Object.values(state.auth?.users || {}).map((u) => u?.pin).filter(Boolean);
-  if (pins.includes(value)) return false;
-  return true;
+  return /^github_pat_[A-Za-z0-9_]{20,}$/.test(String(token || "").trim());
+}
+
+// Creates an unreferenced blob: proves the key can write to this repo without changing any file.
+async function checkBoardKey(token) {
+  const { owner, repo } = repoInfo();
+  let res;
+  try {
+    res = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/blobs`, {
+      method: "POST",
+      headers: {
+        Accept: "application/vnd.github+json",
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ content: "helal board key check", encoding: "utf-8" }),
+    });
+  } catch (err) {
+    throw new Error(fetchErrorMessage(err));
+  }
+  if (res.ok) return;
+  if (res.status === 401) throw new Error("GitHub rejected that key. It is wrong, expired, or deleted.");
+  if (res.status === 403 || res.status === 404) {
+    throw new Error(`That key cannot save to ${repo}. It needs access to ${repo} with Contents: Read and write.`);
+  }
+  throw new Error(`GitHub could not check that key (${res.status}). Try again.`);
 }
 
 async function connectDatabase(token) {
   const clean = String(token || "").trim();
   if (!isBoardKey(clean)) {
-    state.connectError = "Paste the GitHub key that starts with ghp_. Not the Helal password.";
+    state.connectError = "Paste the GitHub key that starts with github_pat_. Not the Helal password, and not an old ghp_ key.";
     render();
     return;
   }
-  try {
-    localStorage.setItem("helal.ghToken", clean);
-  } catch (_) {}
-  state.githubCfg = persistBoardCfg(state.githubCfg || {}, clean);
   state.connectError = "";
-  state.saveState = "saving";
-  render();
   try {
-    const probe = await fetch("https://api.github.com/user", {
-      headers: { Accept: "application/vnd.github+json", Authorization: `Bearer ${clean}` },
-    });
-    if (!probe.ok) throw new Error("GitHub rejected that key. Generate a new one and paste it.");
-    await dbPut("helal/github.json", persistBoardCfg(state.githubCfg, clean), "board: connect Helal database");
+    await checkBoardKey(clean);
+    try {
+      localStorage.setItem(LS_BOARD_KEY, clean);
+    } catch (_) {
+      throw new Error("This browser blocks storage, so it cannot keep the key. Turn off private mode and try again.");
+    }
     state.saveState = "saved";
-    state.connectError = "";
+    state.saveError = "";
+    state.saveNote = "Connected. This browser can save to the board.";
     render();
-    pullRemoteBoard();
+    if (state.lastSaveJob) retryLastSave();
+    else pullRemoteBoard();
   } catch (err) {
-    state.saveState = "error";
-    state.saveError = err.message;
     state.connectError = err.message;
     render();
   }
@@ -2046,7 +2032,7 @@ function applyRemoteMerge(path, remote, payload) {
     payload = mergeAttendance(remote, payload);
     state.attendFile = payload;
   } else if (path.endsWith("github.json")) {
-    payload = persistBoardCfg({ ...remote, ...payload }, assembleBoardKey(payload) || assembleBoardKey(remote));
+    payload = publicBoardCfg({ ...remote, ...payload });
     state.githubCfg = payload;
   } else if (path.endsWith("team.json")) {
     payload = mergeTeam(remote, payload);
@@ -2134,7 +2120,7 @@ async function dbPut(path, data, message) {
     if (res.status === 401) {
       forgetBoardKey();
       state.saveState = "local-only";
-      state.connectError = "The old board key was rejected. Create a new GitHub key and paste it below. Set Expiration to No expiration.";
+      state.connectError = "GitHub rejected the board key. It expired or was deleted. Paste the new one below.";
       throw new Error("GitHub could not save. Paste a new board key to reconnect.");
     }
     throw new Error(`GitHub ${res.status}: ${text.slice(0, 140)}`);
@@ -2175,15 +2161,7 @@ async function loadAll() {
     } catch (_) {
       remoteCfg = await dbGetRaw("helal/github.json").catch(() => null);
     }
-    const base = { ...(localCfg || {}), ...(remoteCfg || {}) };
-    const sharedKey = assembleBoardKey(remoteCfg) || assembleBoardKey(localCfg);
-    if (!sharedKey) {
-      delete base.write_token;
-      delete base.write_prefix;
-      delete base.write_key;
-    }
-    const githubCfg = persistBoardCfg(base, sharedKey);
-    if (sharedKey) state.connectError = "";
+    const githubCfg = publicBoardCfg({ ...(localCfg || {}), ...(remoteCfg || {}) });
     state.githubCfg = githubCfg;
     const [team, auth, drive, projects, tasksFile, reportsFile, hrFile, attendFile] = await Promise.all([
       dbGetFresh("helal/team.json"),
@@ -2831,22 +2809,22 @@ function banner() {
 function viewConnectBanner() {
   const key = $("input", {
     type: "password",
-    placeholder: "ghp_…",
+    placeholder: "github_pat_…",
     autocomplete: "off",
   });
   return $("div", { class: "banner warn connect-box" }, [
-    $("p", {}, "The board cannot save until you paste a new GitHub board key."),
+    $("p", {}, "This browser cannot save until you paste the board key. You do this once per browser."),
     isAdmin()
       ? $("p", { class: "muted" }, [
         "Open ",
         $("a", {
-          href: "https://github.com/settings/tokens/new?scopes=public_repo&description=Helal%20board",
+          href: BOARD_KEY_URL,
           target: "_blank",
           rel: "noreferrer",
         }, "this link"),
-        " while logged in as engamribrahemm. Check public_repo. Set Expiration to No expiration — a 30-day key is what just expired. Generate, copy the ghp_ value, paste it here. Do not paste your Helal login password.",
+        " while logged in as engamribrahemm. Under Repository access choose Only select repositories, then helal-team. Keep the expiration date and Contents: Read and write. Generate, copy the github_pat_ value, paste it here. Send it to the team privately, never in a file, a task, or a group.",
       ])
-      : $("p", { class: "muted" }, "Ask Amr to reconnect the board. Do not paste your Helal login password here."),
+      : $("p", { class: "muted" }, "Ask Amr for the board key in a private message, then paste it here. Do not paste your Helal login password."),
     $("form", {
       class: "connect-form",
       onsubmit: (e) => {
